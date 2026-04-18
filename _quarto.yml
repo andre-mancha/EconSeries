@@ -1,0 +1,54 @@
+project:
+  type: book
+
+book:
+  title: "Econometria de Séries de Tempo"
+  author: "André Mancha"
+  date: "2025"
+  repo-url: https://github.com/andre-mancha/EconSeries
+  repo-actions: [edit, issue]
+  chapters:
+    - index.qmd
+    - part: "Modelos Estacionários"
+      chapters:
+        - cap01.qmd
+        - cap02.qmd
+        - cap03.qmd
+        - cap04.qmd
+        - cap05.qmd
+        - cap06.qmd
+        - cap07.qmd
+        - cap08.qmd
+        - cap09.qmd
+    - part: "Processos Não Estacionários"
+      chapters:
+        - cap10.qmd
+        - cap11.qmd
+        - cap12.qmd
+    - part: "Modelos Multivariados (VAR)"
+      chapters:
+        - cap13.qmd
+        - cap14.qmd
+        - cap15.qmd
+        - cap16.qmd
+        - cap17.qmd
+        - cap18.qmd
+    - part: "Heterocedasticidade Condicional"
+      chapters:
+        - cap19.qmd
+        - cap20.qmd
+    - references.qmd
+
+bibliography: references.bib
+
+format:
+  html:
+    theme:
+      light: flatly
+      dark: darkly
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    css: styles.css
+    body-width: 900px
+    html-math-method: mathjax

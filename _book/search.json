@@ -1,0 +1,1152 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Econometria de Séries de Tempo",
+    "section": "",
+    "text": "Apresentação\nEstas notas de aula foram elaboradas para o curso de Econometria de Séries de Tempo do Ibmec, cobrindo métodos de análise, modelagem e previsão de séries temporais univariadas e multivariadas, com ênfase em aplicações econômicas e financeiras.",
+    "crumbs": [
+      "Apresentação"
+    ]
+  },
+  {
+    "objectID": "index.html#estrutura-do-curso",
+    "href": "index.html#estrutura-do-curso",
+    "title": "Econometria de Séries de Tempo",
+    "section": "Estrutura do Curso",
+    "text": "Estrutura do Curso\nO material está organizado em quatro partes:\nParte I — Modelos Estacionários: introduz os conceitos fundamentais de séries temporais, os modelos de Médias Móveis (MA), Autoregressivos (AR) e ARMA, a metodologia de Box-Jenkins para identificação e estimação, e os procedimentos de diagnóstico de resíduos.\nParte II — Processos Não Estacionários: discute a motivação para o tratamento de tendências, os processos integrados e os principais testes de raiz unitária (Dickey-Fuller, ADF, Phillips-Perron e KPSS).\nParte III — Modelos Multivariados (VAR): desenvolve os Vetores Autoregressivos (VAR) em suas formas estrutural e reduzida, a função de impulso-resposta, a causalidade de Granger, o VAR Estrutural (SVAR) e os modelos de Correção de Erros (VECM) para variáveis cointegradas.\nParte IV — Heterocedasticidade Condicional: apresenta os modelos ARCH e GARCH para modelagem da variância condicional, amplamente utilizados em finanças.",
+    "crumbs": [
+      "Apresentação"
+    ]
+  },
+  {
+    "objectID": "index.html#software",
+    "href": "index.html#software",
+    "title": "Econometria de Séries de Tempo",
+    "section": "Software",
+    "text": "Software\nOs exercícios práticos do curso utilizam o R (via RStudio). Pacotes relevantes incluem stats, forecast, tseries, vars e rugarch.",
+    "crumbs": [
+      "Apresentação"
+    ]
+  },
+  {
+    "objectID": "index.html#referência-principal",
+    "href": "index.html#referência-principal",
+    "title": "Econometria de Séries de Tempo",
+    "section": "Referência Principal",
+    "text": "Referência Principal\nBueno (2008) — Bueno, R. L. S. (2008). Econometria de Séries de Tempo. Cengage Learning.\n\n\n\n\nBueno, Rodrigo de Losso da Silveira. 2008. Econometria de Séries de Tempo. 1st ed. Cengage Learning.",
+    "crumbs": [
+      "Apresentação"
+    ]
+  },
+  {
+    "objectID": "cap01.html",
+    "href": "cap01.html",
+    "title": "1  Introdução às Séries Temporais",
+    "section": "",
+    "text": "1.1 Objetivos do Curso\nO curso tem três objetivos centrais:",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introdução às Séries Temporais</span>"
+    ]
+  },
+  {
+    "objectID": "cap01.html#objetivos-do-curso",
+    "href": "cap01.html#objetivos-do-curso",
+    "title": "1  Introdução às Séries Temporais",
+    "section": "",
+    "text": "Obter um modelo que explique as variações observadas em uma base de dados e permita testar hipóteses — por exemplo, analisar relações de interdependência entre variáveis econômicas e financeiras.\nTestar o potencial preditivo desse modelo — por exemplo, fazer previsões de séries temporais econômicas e de retornos de ativos financeiros.\nUtilizar esse modelo para descrever de forma sintetizada o comportamento dos dados e avaliar relações de equilíbrio de longo prazo.",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introdução às Séries Temporais</span>"
+    ]
+  },
+  {
+    "objectID": "cap01.html#conceitos-fundamentais",
+    "href": "cap01.html#conceitos-fundamentais",
+    "title": "1  Introdução às Séries Temporais",
+    "section": "1.2 Conceitos Fundamentais",
+    "text": "1.2 Conceitos Fundamentais\nEm geral, partimos da hipótese de que os dados são uma realização de uma variável aleatória. A maioria dos pacotes estatísticos assume que as variáveis aleatórias são independentes e identicamente distribuídas (iid). Séries temporais, contudo, apresentam características distintas:\n\nEm geral não são independentes (afetadas por tendência, ciclos e sazonalidade).\nCostumam não ser identicamente distribuídas.\n\nA intuição central é que, para séries temporais, a cronologia é fundamental e não pode ser quebrada.",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introdução às Séries Temporais</span>"
+    ]
+  },
+  {
+    "objectID": "cap01.html#características-das-séries-temporais",
+    "href": "cap01.html#características-das-séries-temporais",
+    "title": "1  Introdução às Séries Temporais",
+    "section": "1.3 Características das Séries Temporais",
+    "text": "1.3 Características das Séries Temporais\n\n\n\n\n\n\nNotePrincipais padrões\n\n\n\n\nTendência: padrão de crescimento ou decrescimento regular na série temporal.\nCiclo: padrão que ocorre quando os dados apresentam picos e vales alternados ao longo do tempo.\nSazonalidade: padrão influenciado por fatores sazonais (pico de vendas em feriados, estações do ano, dias da semana, etc.).\nHeterocedasticidade Condicional: variância condicional não constante (ex.: ativos financeiros em períodos de alta volatilidade).\nNão-linearidade: série responde de maneira diferente a choques negativos ou positivos.",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introdução às Séries Temporais</span>"
+    ]
+  },
+  {
+    "objectID": "cap01.html#retornos-de-ativos-financeiros",
+    "href": "cap01.html#retornos-de-ativos-financeiros",
+    "title": "1  Introdução às Séries Temporais",
+    "section": "1.4 Retornos de Ativos Financeiros",
+    "text": "1.4 Retornos de Ativos Financeiros\n\n1.4.1 Retorno Simples\nSéries de retornos são mais fáceis de manusear do que séries de preços, pois possuem propriedades estatísticas mais convenientes (como estacionariedade). Seja \\(P_t\\) o preço de um ativo no período \\(t\\). O retorno simples é o diferencial obtido ao manter o ativo adquirido em \\(t-1\\) até \\(t\\):\n\\[R_t = \\frac{P_t}{P_{t-1}} - 1 = \\frac{P_t - P_{t-1}}{P_{t-1}}\\]\nNo caso de o ativo pagar dividendos \\(D_t\\):\n\\[R_t = \\frac{P_t + D_t}{P_{t-1}} - 1\\]\n\n\n1.4.2 Retorno Simples em Múltiplos Períodos\nSe o ativo é mantido por \\(k\\) períodos entre \\(t-k\\) e \\(t\\), o retorno simples nos \\(k\\) períodos é:\n\\[1 + R_t[k] = \\frac{P_t}{P_{t-k}} = \\frac{P_t}{P_{t-1}} \\times \\frac{P_{t-1}}{P_{t-2}} \\times \\cdots \\times \\frac{P_{t-k+1}}{P_{t-k}}\\]\nPortanto, o retorno simples em \\(k\\) períodos é o produto dos retornos simples para cada um dos \\(k\\) períodos envolvidos.",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introdução às Séries Temporais</span>"
+    ]
+  },
+  {
+    "objectID": "cap01.html#fatos-estilizados-dos-retornos-financeiros",
+    "href": "cap01.html#fatos-estilizados-dos-retornos-financeiros",
+    "title": "1  Introdução às Séries Temporais",
+    "section": "1.5 Fatos Estilizados dos Retornos Financeiros",
+    "text": "1.5 Fatos Estilizados dos Retornos Financeiros\n\n\n\n\n\n\nTipResumo dos fatos estilizados\n\n\n\nOs retornos financeiros raramente apresentam tendências e sazonalidade. As principais propriedades empíricas são:\n\nEstacionariedade: as propriedades estatísticas das séries são invariantes ao longo do tempo.\nFraca Dependência Linear e Não-Linear: a série normalmente é pouco ou não autocorrelacionada.\nCaudas Pesadas: excesso de curtose e distribuição não gaussiana (não normal).\nHeterocedasticidade Condicional: a variância condicional varia ao longo do tempo, característica conhecida como volatility clustering.",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introdução às Séries Temporais</span>"
+    ]
+  },
+  {
+    "objectID": "cap02.html",
+    "href": "cap02.html",
+    "title": "2  Séries Temporais Univariadas",
+    "section": "",
+    "text": "2.1 Processo Estocástico\nPartimos da hipótese de que os dados são uma realização de uma variável aleatória. Um processo estocástico é uma sequência de variáveis aleatórias que evoluem ao longo do tempo de forma imprevisível. Nesse sentido, a série temporal\n\\[[y_1, y_2, \\ldots, y_t]\\]\né uma possível realização de uma variável aleatória \\(Y\\).",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Séries Temporais Univariadas</span>"
+    ]
+  },
+  {
+    "objectID": "cap02.html#autocovariância-e-autocorrelação",
+    "href": "cap02.html#autocovariância-e-autocorrelação",
+    "title": "2  Séries Temporais Univariadas",
+    "section": "2.2 Autocovariância e Autocorrelação",
+    "text": "2.2 Autocovariância e Autocorrelação\nAssuma o modelo:\n\\[\\begin{aligned}\ny_t &= \\mu + \\epsilon_t \\\\\n\\epsilon_t &\\sim \\mathcal{N}(0, \\sigma^2)\n\\end{aligned}\\]\nA autocovariância é definida por:\n\\[\\gamma_{jt} \\equiv E\\!\\left[(y_t - \\mu_t)(y_{t-j} - \\mu_{t-j})\\right] = E(\\epsilon_t \\epsilon_{t-j}) = \\begin{cases} \\sigma^2, & j = 0 \\\\ 0, & j \\neq 0 \\end{cases}\\]\nAplicando a definição de correlação, a autocorrelação é:\n\\[\\rho_{jt} = \\frac{\\gamma_{jt}}{\\gamma_{0t}}\\]\nem que \\(\\gamma_{0t}\\) é a variância (caso \\(j = 0\\)).",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Séries Temporais Univariadas</span>"
+    ]
+  },
+  {
+    "objectID": "cap02.html#estacionariedade",
+    "href": "cap02.html#estacionariedade",
+    "title": "2  Séries Temporais Univariadas",
+    "section": "2.3 Estacionariedade",
+    "text": "2.3 Estacionariedade\n\n\n\n\n\n\nTipDefinição: Estacionariedade Fraca\n\n\n\nO conceito mais importante para a estimação de séries temporais: nem a esperança nem a autocovariância dependem do tempo.\nA série temporal \\(\\{y_t,\\ t \\in \\mathbb{Z}\\}\\) é fracamente estacionária se:\n\n\\(E[y_t]^2 &lt; \\infty\\)\n\\(E[y_t] = \\mu\\) para todo \\(t \\in \\mathbb{Z}\\) (média constante)\n\\(E\\!\\left[(y_t - \\mu)(y_{t-j} - \\mu)\\right] = \\gamma_j\\) (autocovariância independente do tempo)\n\n\n\n\n\n\n\n\n\nTipDefinição: Estacionariedade Estrita\n\n\n\nA série temporal é estritamente estacionária se:\n\\[F(y_{t_1}, y_{t_2}, \\ldots, y_{t_k}) = F(y_{t_1+h}, y_{t_2+h}, \\ldots, y_{t_k+h})\\]\nIntuição: funções de distribuição exibem propriedades estatísticas similares em intervalos de tempo de igual tamanho — os momentos populacionais (quando existem) são independentes do tempo.\n\n\n\n\n\n\n\n\nNoteRelação entre os conceitos\n\n\n\n\nEstacionariedade estrita \\(\\not\\Rightarrow\\) Estacionariedade fraca.\nEstacionariedade fraca \\(\\not\\Rightarrow\\) Estacionariedade estrita.\nSequências i.i.d. são estritamente estacionárias, mas sequências estritamente estacionárias não precisam ser independentes.\nCondição necessária para estacionariedade fraca: as raízes da equação característica devem estar fora do círculo unitário.",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Séries Temporais Univariadas</span>"
+    ]
+  },
+  {
+    "objectID": "cap02.html#ergodicidade",
+    "href": "cap02.html#ergodicidade",
+    "title": "2  Séries Temporais Univariadas",
+    "section": "2.4 Ergodicidade",
+    "text": "2.4 Ergodicidade\nIntuição: a média temporal da realização observada converge para a média não condicional. Na prática, buscamos séries fracamente estacionárias para as quais a autocovariância converge rapidamente para zero.",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Séries Temporais Univariadas</span>"
+    ]
+  },
+  {
+    "objectID": "cap02.html#condição-de-estabilidade",
+    "href": "cap02.html#condição-de-estabilidade",
+    "title": "2  Séries Temporais Univariadas",
+    "section": "2.5 Condição de Estabilidade",
+    "text": "2.5 Condição de Estabilidade\nAssuma o modelo AR(1):\n\\[\\begin{aligned}\ny_t &= \\phi\\, y_{t-1} + \\epsilon_t \\\\\n\\epsilon_t &\\sim \\text{iid}(0, \\sigma^2)\n\\end{aligned}\\]\nA variância desse processo é:\n\\[\\begin{aligned}\n\\text{Var}(y_t) &= \\phi^2\\, \\text{Var}(y_{t-1}) + \\text{Var}(\\epsilon_t) + 2\\,\\text{Cov}(y_{t-1}, \\epsilon_t) \\\\\n&= \\phi^2\\, \\text{Var}(y_{t-1}) + \\sigma^2 \\\\\n&= \\frac{\\sigma^2}{1 - \\phi^2}\n\\end{aligned}\\]\nPara \\(\\phi = 1\\) a variância é infinita; para \\(\\phi &gt; 1\\) a variância é negativa. Nos dois casos a variância não é bem definida. Portanto, para inferência precisamos ter \\(|\\phi| &lt; 1\\).",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Séries Temporais Univariadas</span>"
+    ]
+  },
+  {
+    "objectID": "cap02.html#ruído-branco",
+    "href": "cap02.html#ruído-branco",
+    "title": "2  Séries Temporais Univariadas",
+    "section": "2.6 Ruído Branco",
+    "text": "2.6 Ruído Branco\n\n\n\n\n\n\nTipDefinição: Ruído Branco\n\n\n\nA sequência \\(\\{\\epsilon_t\\}_{t=0}^{\\infty}\\) é um ruído branco se:\n\n\\(E(\\epsilon_t) = 0,\\quad \\forall\\, t\\)\n\\(E(\\epsilon_t^2) = \\sigma^2,\\quad \\forall\\, t\\)\n\\(E(\\epsilon_t\\, \\epsilon_{t-j}) = 0,\\quad \\forall\\, j \\neq 0\\)\n\nUm ruído branco é simultaneamente: temporalmente homogêneo, estacionário e sem memória.\nNota: a terceira propriedade (autocovariância nula) não é tão forte quanto independência.",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Séries Temporais Univariadas</span>"
+    ]
+  },
+  {
+    "objectID": "cap03.html",
+    "href": "cap03.html",
+    "title": "3  Médias Móveis — MA(q)",
+    "section": "",
+    "text": "3.1 Conceito e Definição\nIntuição: os modelos de Médias Móveis (MA) são compostos apenas pelo termo de erro \\(\\epsilon_t\\) e suas defasagens. Em sua versão mais simples, o MA(1) é:\n\\[\\begin{cases} y_t = \\mu + \\epsilon_t + \\theta\\, \\epsilon_{t-1} \\\\ \\epsilon_t \\sim \\text{RB}(0, \\sigma^2) \\end{cases}\\]",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Médias Móveis — MA(*q*)</span>"
+    ]
+  },
+  {
+    "objectID": "cap03.html#conceito-e-definição",
+    "href": "cap03.html#conceito-e-definição",
+    "title": "3  Médias Móveis — MA(q)",
+    "section": "",
+    "text": "NoteNota\n\n\n\nComo um ruído branco é fracamente estacionário, modelos MA são por natureza fracamente estacionários — trata-se de uma combinação linear de ruídos brancos.",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Médias Móveis — MA(*q*)</span>"
+    ]
+  },
+  {
+    "objectID": "cap03.html#verificação-de-estacionariedade-de-um-ma1",
+    "href": "cap03.html#verificação-de-estacionariedade-de-um-ma1",
+    "title": "3  Médias Móveis — MA(q)",
+    "section": "3.2 Verificação de Estacionariedade de um MA(1)",
+    "text": "3.2 Verificação de Estacionariedade de um MA(1)\nA esperança é:\n\\[E(y_t) = \\mu + E(\\epsilon_t) + \\theta\\, E(\\epsilon_{t-1}) = \\mu\\]\nA variância é:\n\\[\\begin{aligned}\n\\text{Var}(y_t) &= E(y_t - \\mu)^2 = E(\\epsilon_t + \\theta\\, \\epsilon_{t-1})^2 \\\\\n&= E\\!\\left(\\epsilon_t^2 + 2\\theta\\, \\epsilon_t\\, \\epsilon_{t-1} + \\theta^2\\, \\epsilon_{t-1}^2\\right) \\\\\n&= (1 + \\theta^2)\\sigma^2\n\\end{aligned}\\]\nA autocovariância de ordem 1 é:\n\\[\\begin{aligned}\nE\\!\\left[(y_t - \\mu)(y_{t-1} - \\mu)\\right]\n&= E\\!\\left[(\\epsilon_t + \\theta\\, \\epsilon_{t-1})(\\epsilon_{t-1} + \\theta\\, \\epsilon_{t-2})\\right] \\\\\n&= E\\!\\left[\\epsilon_t\\,\\epsilon_{t-1} + \\theta\\,\\epsilon_t\\,\\epsilon_{t-2} + \\theta\\,\\epsilon_{t-1}^2 + \\theta^2\\,\\epsilon_{t-1}\\,\\epsilon_{t-2}\\right] \\\\\n&= \\theta\\,\\sigma^2\n\\end{aligned}\\]\nComo média e autocovariância não dependem do tempo, o MA(1) é fracamente estacionário.",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Médias Móveis — MA(*q*)</span>"
+    ]
+  },
+  {
+    "objectID": "cap03.html#generalização-maq",
+    "href": "cap03.html#generalização-maq",
+    "title": "3  Médias Móveis — MA(q)",
+    "section": "3.3 Generalização: MA(q)",
+    "text": "3.3 Generalização: MA(q)\nOs modelos de médias móveis podem ser generalizados pela expressão:\n\\[\\text{MA}(q):\\quad y_t = \\mu + \\sum_{j=0}^{q} \\theta_j\\, \\epsilon_{t-j}, \\quad \\theta_0 = 1\\]\n\n\n\n\n\n\nImportantPropriedade de identificação\n\n\n\nA partir da defasagem \\(q\\), a autocorrelação do processo MA(q) é identicamente zero. Essa propriedade é fundamental para identificar a ordem \\(q\\) do modelo a partir da Função de Autocorrelação (FAC).",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Médias Móveis — MA(*q*)</span>"
+    ]
+  },
+  {
+    "objectID": "cap04.html",
+    "href": "cap04.html",
+    "title": "4  Processos Autoregressivos — AR(p)",
+    "section": "",
+    "text": "4.1 Conceito e Definição\nIntuição: os processos autoregressivos (AR) são compostos por defasagens da variável dependente \\(y_t\\) e um termo de erro \\(\\epsilon_t\\) ruído branco. O modelo mais simples, AR(1), é:\n\\[\\begin{cases} y_t = c + \\phi\\, y_{t-1} + \\epsilon_t \\\\ \\epsilon_t \\sim \\text{RB}(0, \\sigma^2) \\end{cases}\\]\nAdmitindo a condição de estabilidade \\(|\\phi| &lt; 1\\), queremos verificar se o processo tem variância finita.",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Processos Autoregressivos — AR(*p*)</span>"
+    ]
+  },
+  {
+    "objectID": "cap04.html#representação-mainfty",
+    "href": "cap04.html#representação-mainfty",
+    "title": "4  Processos Autoregressivos — AR(p)",
+    "section": "4.2 Representação MA(\\(\\infty\\))",
+    "text": "4.2 Representação MA(\\(\\infty\\))\nUsando o operador de defasagens \\(L\\) (onde \\(Ly_t = y_{t-1}\\)):\n\\[\\begin{aligned}\n(1 - \\phi L)\\,y_t &= c + \\epsilon_t \\\\\ny_t &= \\frac{c}{1 - \\phi} + \\sum_{j=0}^{\\infty} \\phi^j\\, \\epsilon_{t-j}\n\\end{aligned}\\]\nA última expressão lembra a generalização MA(\\(q\\)), indicando que um AR(1) estacionário pode ser representado como um MA(\\(\\infty\\)).",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Processos Autoregressivos — AR(*p*)</span>"
+    ]
+  },
+  {
+    "objectID": "cap04.html#momentos-do-ar1",
+    "href": "cap04.html#momentos-do-ar1",
+    "title": "4  Processos Autoregressivos — AR(p)",
+    "section": "4.3 Momentos do AR(1)",
+    "text": "4.3 Momentos do AR(1)\nDa representação MA(\\(\\infty\\)) obtemos diretamente:\n\\[E(y_t) = \\frac{c}{1 - \\phi} = \\mu\\]\n\\[\\text{Var}(y_t) = E(y_t - \\mu)^2 = \\frac{\\sigma^2}{1 - \\phi^2}\\]\n\\[E\\!\\left[(y_t - \\mu)(y_{t-j} - \\mu)\\right] = \\frac{\\phi^j}{1 - \\phi^2}\\,\\sigma^2\\]\nComo média e autocovariância não dependem do tempo, o processo é fracamente estacionário. A função de autocorrelação (FAC) do AR(1) é \\(\\rho_j = \\phi^j\\) — decaimento exponencial.",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Processos Autoregressivos — AR(*p*)</span>"
+    ]
+  },
+  {
+    "objectID": "cap04.html#ar2-e-equações-de-yule-walker",
+    "href": "cap04.html#ar2-e-equações-de-yule-walker",
+    "title": "4  Processos Autoregressivos — AR(p)",
+    "section": "4.4 AR(2) e Equações de Yule-Walker",
+    "text": "4.4 AR(2) e Equações de Yule-Walker\nO modelo AR(2) é:\n\\[y_t = c + \\phi_1\\, y_{t-1} + \\phi_2\\, y_{t-2} + \\epsilon_t\\]\nA média é:\n\\[E(y_t) = \\frac{c}{1 - \\phi_1 - \\phi_2}\\]\nPara derivar a estrutura de autocorrelação, centramos o AR(2) na média e tomamos a esperança do produto por \\((y_{t-j} - \\mu)\\), obtendo as Equações de Yule-Walker:\n\\[\\begin{cases} \\gamma_j = \\phi_1\\,\\gamma_{j-1} + \\phi_2\\,\\gamma_{j-2} \\\\ \\rho_j = \\phi_1\\,\\rho_{j-1} + \\phi_2\\,\\rho_{j-2} \\end{cases}\\]\nEssas equações permitem verificar a função de autocorrelação do processo AR(2).",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Processos Autoregressivos — AR(*p*)</span>"
+    ]
+  },
+  {
+    "objectID": "cap04.html#generalização-arp",
+    "href": "cap04.html#generalização-arp",
+    "title": "4  Processos Autoregressivos — AR(p)",
+    "section": "4.5 Generalização: AR(p)",
+    "text": "4.5 Generalização: AR(p)\n\\[y_t = c + \\sum_{j=1}^{p} \\phi_j\\, y_{t-j} + \\epsilon_t\\]\n\n\n\n\n\n\nNoteCondição de estacionariedade\n\n\n\nSe as raízes do polinômio característico \\((1 - \\phi_1 z - \\phi_2 z^2 - \\cdots - \\phi_p z^p)\\) estiverem fora do círculo unitário, o processo AR(\\(p\\)) será fracamente estacionário e poderá ser representado por um MA(\\(\\infty\\)).",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Processos Autoregressivos — AR(*p*)</span>"
+    ]
+  },
+  {
+    "objectID": "cap05.html",
+    "href": "cap05.html",
+    "title": "5  Modelos ARMA(p, q)",
+    "section": "",
+    "text": "5.1 Definição\nCombinando as expressões de AR(\\(p\\)) e MA(\\(q\\)), obtemos o modelo ARMA(\\(p\\), \\(q\\)):\n\\[y_t = c + \\sum_{i=1}^{p} \\phi_i\\, y_{t-i} + \\sum_{j=0}^{q} \\theta_j\\, \\epsilon_{t-j}\\]\nTomando a esperança:\n\\[E(y_t) = \\frac{c}{1 - \\sum_{i=1}^{p} \\phi_i} = \\mu\\]\nSubstituindo e reorganizando:\n\\[y_t = \\mu + \\sum_{i=1}^{p} \\phi_i\\,(y_{t-i} - \\mu) + \\sum_{j=0}^{q} \\theta_j\\, \\epsilon_{t-j} = \\mu + \\frac{1 + \\sum_{j=0}^{q} \\theta_j L^j}{1 - \\sum_{i=1}^{p} \\phi_i L^i}\\,\\epsilon_t\\]\nA partir dessa representação, aplicam-se as mesmas manipulações das Equações de Yule-Walker vistas no caso do AR(2).",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Modelos ARMA(*p*, *q*)</span>"
+    ]
+  },
+  {
+    "objectID": "cap05.html#estrutura-de-correlação",
+    "href": "cap05.html#estrutura-de-correlação",
+    "title": "5  Modelos ARMA(p, q)",
+    "section": "5.2 Estrutura de Correlação",
+    "text": "5.2 Estrutura de Correlação\n\n\n\n\n\n\nImportantPropriedade importante\n\n\n\n\\[\\begin{cases} h &gt; q: & E[\\epsilon_{t-j}(y_{t-h} - \\mu)] = 0 \\\\ h \\leq q: & \\text{há correlação entre } \\epsilon_{t-j} \\text{ e } (y_{t-h} - \\mu) \\end{cases}\\]\nNa prática, trabalhamos com os casos em que \\(h &gt; q\\), isto é, o intervalo de cálculo da covariância é maior do que a ordem do componente MA.",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Modelos ARMA(*p*, *q*)</span>"
+    ]
+  },
+  {
+    "objectID": "cap05.html#condição-de-estacionariedade",
+    "href": "cap05.html#condição-de-estacionariedade",
+    "title": "5  Modelos ARMA(p, q)",
+    "section": "5.3 Condição de Estacionariedade",
+    "text": "5.3 Condição de Estacionariedade\nPara estimar modelos ARMA(\\(p\\), \\(q\\)) é necessário que sejam estáveis: as raízes dos polinômios característicos dos componentes AR(\\(p\\)) e MA(\\(q\\)) devem estar simultaneamente fora do círculo unitário.",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Modelos ARMA(*p*, *q*)</span>"
+    ]
+  },
+  {
+    "objectID": "cap06.html",
+    "href": "cap06.html",
+    "title": "6  Metodologia Box-Jenkins",
+    "section": "",
+    "text": "6.1 Processos Estacionários\nA metodologia de Box et al. (1994) parte da premissa de que a série temporal é estacionária:\n\\[\\begin{cases} \\text{série não estacionária} & \\Rightarrow \\text{diferenciá-la} \\\\ \\text{série estacionária} & \\Rightarrow \\text{modelagem, inferência e previsão} \\end{cases}\\]\nO procedimento segue as etapas:",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Metodologia Box-Jenkins</span>"
+    ]
+  },
+  {
+    "objectID": "cap06.html#processos-estacionários",
+    "href": "cap06.html#processos-estacionários",
+    "title": "6  Metodologia Box-Jenkins",
+    "section": "",
+    "text": "Identificar as ordens \\(p\\) e \\(q\\) do modelo.\nEstimar os parâmetros do modelo.\nVerificar se os resíduos não rejeitam \\(H_0\\) de serem ruído branco.\nPrevisão.\n\n\n\n\n\n\n\nTipTeorema de Wold\n\n\n\nQualquer processo estacionário, mesmo não sendo linear, tem uma representação linear que pode ser decomposta em dois componentes: (i) estocástico e (ii) determinístico.",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Metodologia Box-Jenkins</span>"
+    ]
+  },
+  {
+    "objectID": "cap06.html#função-de-autocorrelação-fac",
+    "href": "cap06.html#função-de-autocorrelação-fac",
+    "title": "6  Metodologia Box-Jenkins",
+    "section": "6.2 Função de Autocorrelação (FAC)",
+    "text": "6.2 Função de Autocorrelação (FAC)\nIntuição: a FAC é expressa num gráfico da autocorrelação em função das defasagens. É particularmente importante para identificar a ordem \\(q\\) de um processo MA, pois a autocorrelação do MA torna-se zero a partir da defasagem \\(q\\).\nNo caso de um AR(1), a FAC decai exponencialmente. Num ARMA(\\(p\\), \\(q\\)), o padrão pode ter diversas configurações.\n\n\n\n\n\n\nNoteNota\n\n\n\nDependendo da magnitude dos coeficientes de \\(\\phi(L)\\) e \\(\\theta(L)\\), o padrão observado na FAC pode diferir do verdadeiro processo gerador de dados.",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Metodologia Box-Jenkins</span>"
+    ]
+  },
+  {
+    "objectID": "cap06.html#função-de-autocorrelação-parcial-facp",
+    "href": "cap06.html#função-de-autocorrelação-parcial-facp",
+    "title": "6  Metodologia Box-Jenkins",
+    "section": "6.3 Função de Autocorrelação Parcial (FACP)",
+    "text": "6.3 Função de Autocorrelação Parcial (FACP)\nIntuição: a FACP é representada num gráfico de \\(\\hat{\\phi}_{j,j}\\) contra \\(j\\), obtida estimando repetidamente a regressão:\n\\[y_t = \\phi_{j,1}\\,y_{t-1} + \\phi_{j,2}\\,y_{t-2} + \\cdots + \\phi_{j,j}\\,y_{t-j} + \\epsilon_t\\]\nO procedimento consiste em regredir \\(y_t\\) contra \\(y_{t-1}\\) e obter \\(\\hat{\\phi}_{1,1}\\); depois regredir \\(y_t\\) contra \\(y_{t-1}\\) e \\(y_{t-2}\\) e guardar \\(\\hat{\\phi}_{2,2}\\); e assim sucessivamente.\n\n\n\n\n\n\nImportantPropriedade de identificação\n\n\n\nEm um AR(\\(p\\)), serão encontrados coeficientes diferentes de zero até \\(\\hat{\\phi}_{p,p}\\) — a FACP se torna zero (trunca) após a defasagem \\(p\\). Num ARMA(\\(p\\), \\(q\\)), há decaimento a partir da defasagem \\(p\\).",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Metodologia Box-Jenkins</span>"
+    ]
+  },
+  {
+    "objectID": "cap06.html#tabela-de-identificação",
+    "href": "cap06.html#tabela-de-identificação",
+    "title": "6  Metodologia Box-Jenkins",
+    "section": "6.4 Tabela de Identificação",
+    "text": "6.4 Tabela de Identificação\n\n\n\nModelo\nFAC\nFACP\n\n\n\n\nAR(\\(p\\))\nDecai (exponencial ou oscilatória)\nTruncada em \\(p\\)\n\n\nMA(\\(q\\))\nTruncada em \\(q\\)\nDecai\n\n\nARMA(\\(p\\), \\(q\\))\nDecai para \\(j &gt; q\\)\nDecai para \\(j &gt; p\\)",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Metodologia Box-Jenkins</span>"
+    ]
+  },
+  {
+    "objectID": "cap06.html#passo-a-passo-da-modelagem",
+    "href": "cap06.html#passo-a-passo-da-modelagem",
+    "title": "6  Metodologia Box-Jenkins",
+    "section": "6.5 Passo a Passo da Modelagem",
+    "text": "6.5 Passo a Passo da Modelagem\n\nCalcular a média amostral \\(\\bar{y}\\).\nCalcular a autocorrelação amostral \\(\\hat{\\rho}_j\\).\nConstruir o gráfico \\(\\hat{\\rho}_j\\) vs. \\(j\\) (FAC).\nIdentificar a ordem do modelo por meio da FAC e FACP.\nEstimar os coeficientes e os resíduos.",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Metodologia Box-Jenkins</span>"
+    ]
+  },
+  {
+    "objectID": "cap06.html#teste-de-ljung-box",
+    "href": "cap06.html#teste-de-ljung-box",
+    "title": "6  Metodologia Box-Jenkins",
+    "section": "6.6 Teste de Ljung-Box",
+    "text": "6.6 Teste de Ljung-Box\nSe o modelo estiver corretamente especificado, os resíduos devem se comportar como ruído branco — a autocorrelação dos resíduos deve ser zero. O Teste de Ljung-Box avalia:\n\\[\\begin{cases} H_0: \\sum_{j=1}^{n} \\rho_j = 0 \\\\ H_1: \\sum_{j=1}^{n} \\rho_j \\neq 0 \\end{cases}\\]\ncom estatística de teste:\n\\[Q = T(T+2) \\sum_{j=1}^{n} \\frac{\\hat{\\rho}_j^2}{T - j} \\xrightarrow{d} \\chi^2_n\\]\n\n\n\n\n\n\nImportantRejeição da hipótese nula\n\n\n\nSe \\(H_0\\) for rejeitada, ainda há informação relevante nos resíduos. Deve-se testar outras especificações de modelo.",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Metodologia Box-Jenkins</span>"
+    ]
+  },
+  {
+    "objectID": "cap06.html#critérios-de-informação",
+    "href": "cap06.html#critérios-de-informação",
+    "title": "6  Metodologia Box-Jenkins",
+    "section": "6.7 Critérios de Informação",
+    "text": "6.7 Critérios de Informação\nIntuição: ao incluir mais regressores, a soma de resíduos tende a diminuir. Os critérios de informação penalizam a inclusão excessiva de parâmetros. A estrutura geral é:\n\\[C = \\ln \\hat{\\sigma}^2(T) + c\\,\\phi(T)\\]\nem que \\(\\hat{\\sigma}^2\\) é a variância dos resíduos, \\(c\\) é o número de parâmetros e \\(\\phi(T)\\) é a função de penalização.\nOs três critérios mais utilizados são:\n\\[\\text{AIC}(p,q) = \\ln \\hat{\\sigma}^2 + n\\,\\frac{2}{T}\\]\n\\[\\text{BIC}(p,q) = \\ln \\hat{\\sigma}^2 + n\\,\\frac{\\ln T}{T}\\]\n\\[\\text{HQ}(p,q) = \\ln \\hat{\\sigma}^2 + n\\,\\frac{2\\ln\\ln T}{T}\\]\n\n\n\n\n\n\nNoteNota\n\n\n\nDesejamos o menor valor de um critério de informação. Para uma mesma amostra, costuma valer que \\(\\text{BIC} \\leq \\text{HQ} \\leq \\text{AIC}\\).\n\n\n\n\n\n\nBox, George E. P., Gwilym M. Jenkins, and Gregory C. Reinsel. 1994. Time Series Analysis: Forecasting and Control. 3rd ed. Prentice Hall.",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Metodologia Box-Jenkins</span>"
+    ]
+  },
+  {
+    "objectID": "cap07.html",
+    "href": "cap07.html",
+    "title": "7  Estimação de Modelos AR, MA e ARMA",
+    "section": "",
+    "text": "7.1 Máxima Verossimilhança\nAs atividades práticas mostraram como pacotes como o R possibilitam simular e estimar coeficientes de modelos de séries temporais. Neste capítulo aprofundamos o método de estimação por máxima verossimilhança (MV) para os modelos AR(\\(p\\)), MA(\\(q\\)) e ARMA(\\(p\\), \\(q\\)).\nA função de verossimilhança geral é:\n\\[L(\\theta;\\, x_1, \\ldots, x_n) = f(x_1;\\theta) \\cdots f(x_n;\\theta)\\]\nUsando a distribuição normal:\n\\[\\begin{aligned}\nL(\\beta, \\sigma^2 \\mid \\mathbf{y}) &= \\prod_{i=1}^{n} \\frac{1}{\\sqrt{2\\pi\\sigma^2}} \\exp\\!\\left[\\frac{-(y_i - \\beta x_i)^2}{2\\sigma^2}\\right] \\\\\n\\ell(\\beta, \\sigma^2 \\mid \\mathbf{y}) &= n\\,\\ln\\!\\left[\\frac{1}{\\sqrt{2\\pi\\sigma^2}}\\right] - \\frac{1}{2\\sigma^2} \\sum_{i=1}^{n}(y_i - \\beta x_i)^2\n\\end{aligned}\\]",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Estimação de Modelos AR, MA e ARMA</span>"
+    ]
+  },
+  {
+    "objectID": "cap07.html#estimação-de-modelos-arp",
+    "href": "cap07.html#estimação-de-modelos-arp",
+    "title": "7  Estimação de Modelos AR, MA e ARMA",
+    "section": "7.2 Estimação de Modelos AR(p)",
+    "text": "7.2 Estimação de Modelos AR(p)\nA ideia é usar as \\(p\\) primeiras observações como valores iniciais e maximizar:\n\\[\\ell(\\theta \\mid \\mathbf{y}) = \\frac{T-p}{2}\\ln(2\\pi\\sigma^2) - \\sum_{t=p+1}^{T} \\frac{\\left(y_t - c - \\sum_{i=1}^{p} \\phi_i\\, y_{t-i}\\right)^2}{2\\sigma^2}\\]\nAs condições de primeira ordem (igualadas a zero) fornecem:\n\\[\\begin{aligned}\n\\hat{c} &= \\bar{y} - \\hat{\\phi}_1\\,\\bar{y}_{t-1} \\\\\n\\hat{\\phi}_1 &= \\frac{\\sum_{t=2}^{T} y_t\\, y_{t-1} - \\hat{c}\\sum_{t=2}^{T} y_{t-1}}{\\sum_{t=2}^{T} y_{t-1}^2} \\\\\n\\hat{\\sigma}^2 &= \\sum_{t=2}^{T} \\frac{\\hat{\\epsilon}_t^2}{T-1}\n\\end{aligned}\\]\nManipulando as duas primeiras equações, obtemos:\n\\[\\hat{\\phi}_1 = \\frac{\\text{Cov}(y_t,\\, y_{t-1})}{\\text{Var}(y_{t-1})}\\]\nque é idêntico ao estimador de MQO — para o AR(1), MQO e MV coincidem.",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Estimação de Modelos AR, MA e ARMA</span>"
+    ]
+  },
+  {
+    "objectID": "cap07.html#estimação-de-modelos-maq",
+    "href": "cap07.html#estimação-de-modelos-maq",
+    "title": "7  Estimação de Modelos AR, MA e ARMA",
+    "section": "7.3 Estimação de Modelos MA(q)",
+    "text": "7.3 Estimação de Modelos MA(q)\nPartindo do MA(1): \\(y_t = \\epsilon_t + \\theta\\,\\epsilon_{t-1}\\), assumindo \\(\\epsilon_0 = 0\\) e escrevendo recursivamente:\n\\[\\begin{aligned}\n\\epsilon_1 &= y_1 \\\\\n\\epsilon_2 &= y_2 - \\theta\\,y_1 \\\\\n\\epsilon_3 &= y_3 - \\theta(y_2 - \\theta\\,y_1) \\\\\n&\\vdots\n\\end{aligned}\\]\nGeneralizando: \\(\\epsilon_t = \\sum_{i=0}^{t-1} (-\\theta)^i\\, y_{t-i}\\). Para um MA(\\(q\\)), substitui-se essa expressão na log-verossimilhança:\n\\[\\ell(\\theta \\mid \\mathbf{y}) = -\\frac{n}{2}\\ln 2\\pi\\sigma^2 - \\sum_{t=1}^{n} \\frac{\\epsilon_t^2}{2\\sigma^2}\\]",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Estimação de Modelos AR, MA e ARMA</span>"
+    ]
+  },
+  {
+    "objectID": "cap07.html#estimação-de-modelos-armap-q",
+    "href": "cap07.html#estimação-de-modelos-armap-q",
+    "title": "7  Estimação de Modelos AR, MA e ARMA",
+    "section": "7.4 Estimação de Modelos ARMA(p, q)",
+    "text": "7.4 Estimação de Modelos ARMA(p, q)\nDois métodos são comuns:\nMétodo 1: assume-se erros iniciais nulos (\\(\\epsilon_0 = \\epsilon_1 = \\cdots = 0\\)) e fixa-se o componente AR em sua média temporal (\\(y_0 = y_1 = \\cdots = \\bar{y}\\)). Maximiza-se:\n\\[\\ell(\\theta \\mid \\mathbf{y}) = -\\frac{n}{2}\\ln 2\\pi\\sigma^2 - \\sum_{t=1}^{n} \\frac{\\epsilon_t^2}{2\\sigma^2}\\]\nMétodo 2: assume-se erros iniciais nulos e os valores \\(y\\) observados. Maximiza-se:\n\\[\\ell(\\theta \\mid \\mathbf{y}) = -\\frac{n-p}{2}\\ln 2\\pi\\sigma^2 - \\sum_{t=p+1}^{n} \\frac{\\epsilon_t^2}{2\\sigma^2}\\]\n\n\n\n\n\n\nTipRecomendação\n\n\n\nO Método 2 é o recomendado por Box et al. (1994).\n\n\n\n\n\n\nBox, George E. P., Gwilym M. Jenkins, and Gregory C. Reinsel. 1994. Time Series Analysis: Forecasting and Control. 3rd ed. Prentice Hall.",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Estimação de Modelos AR, MA e ARMA</span>"
+    ]
+  },
+  {
+    "objectID": "cap08.html",
+    "href": "cap08.html",
+    "title": "8  Diagnóstico de Resíduos",
+    "section": "",
+    "text": "8.1 Motivação\nUma das hipóteses fundamentais dos modelos ARMA(\\(p\\), \\(q\\)) é o termo de erro ruído branco. Se rejeitamos \\(H_0\\) no Teste de Ljung-Box, ainda há informação relevante nos resíduos que pode ser melhor capturada pelo economista. O objetivo é buscar um modelo em que a FAC e a FACP dos resíduos não apresentem qualquer memória.",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Diagnóstico de Resíduos</span>"
+    ]
+  },
+  {
+    "objectID": "cap08.html#teste-de-normalidade-função-kernel",
+    "href": "cap08.html#teste-de-normalidade-função-kernel",
+    "title": "8  Diagnóstico de Resíduos",
+    "section": "8.2 Teste de Normalidade — Função Kernel",
+    "text": "8.2 Teste de Normalidade — Função Kernel\nA análise gráfica da distribuição dos resíduos quanto à sua média e simetria é o primeiro indicador. Outliers podem dificultar que o histograma se comporte como o da Distribuição Normal. Utiliza-se uma função suavizadora (Kernel) para uma análise mais parcimoniosa:\n\\[\\hat{f}_h(\\epsilon) = \\frac{\\sum_{t=1}^{T} K\\!\\left(\\dfrac{\\epsilon - \\hat{\\epsilon}_t^s}{h}\\right)}{T\\,h}\\]\nem que:\n\n\\(h\\): largura da janela de suavização.\n\\(K(\\cdot)\\): função Kernel, tipicamente uma fdp simétrica em zero.\n\\(\\hat{\\epsilon}_t^s = \\dfrac{\\hat{\\epsilon}_t - \\overline{\\hat{\\epsilon}}_t}{\\hat{\\delta}}\\): resíduo padronizado.\n\nIntuição: a ponderação coloca menos peso nos erros mais distantes (outliers).",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Diagnóstico de Resíduos</span>"
+    ]
+  },
+  {
+    "objectID": "cap08.html#teste-de-jarque-bera",
+    "href": "cap08.html#teste-de-jarque-bera",
+    "title": "8  Diagnóstico de Resíduos",
+    "section": "8.3 Teste de Jarque-Bera",
+    "text": "8.3 Teste de Jarque-Bera\nO teste de Jarque-Bera verifica normalidade por meio dos terceiro e quarto momentos da distribuição. Para a Normal, a assimetria (3º momento) é zero e a curtose (4º momento) é \\(\\approx 3\\).\n\\[\\begin{cases} H_0: E(\\epsilon_t^s)^3 = 0 \\quad \\wedge \\quad E(\\epsilon_t^s)^4 = 3 \\\\ H_1: E(\\epsilon_t^s)^3 \\neq 0 \\quad \\vee \\quad E(\\epsilon_t^s)^4 \\neq 3 \\end{cases}\\]\nEstatística de teste:\n\\[JB = \\frac{T}{6}\\left[\\frac{\\sum_{t=1}^{T}(\\hat{\\epsilon}_t^s)^3}{T}\\right]^2 + \\frac{T}{24}\\left[\\frac{\\sum_{t=1}^{T}(\\hat{\\epsilon}_t^s)^4 - 3}{T}\\right]^2 \\xrightarrow{d} \\chi^2_2\\]\n\n\n\n\n\n\nImportantInterpretação\n\n\n\n\nRejeitar \\(H_0\\) \\(\\Rightarrow\\) Não normalidade.\nNão rejeitar \\(H_0\\) \\(\\not\\Rightarrow\\) Normalidade (condição necessária, mas não suficiente).",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Diagnóstico de Resíduos</span>"
+    ]
+  },
+  {
+    "objectID": "cap08.html#teste-lm-de-autocorrelação-de-resíduos",
+    "href": "cap08.html#teste-lm-de-autocorrelação-de-resíduos",
+    "title": "8  Diagnóstico de Resíduos",
+    "section": "8.4 Teste LM de Autocorrelação de Resíduos",
+    "text": "8.4 Teste LM de Autocorrelação de Resíduos\nTesta a autocorrelação dos resíduos (não confundir com o Teste de Ljung-Box para autocorrelação amostral). Parte-se da regressão auxiliar:\n\\[\\hat{\\epsilon}_t = \\beta_1\\,\\hat{\\epsilon}_{t-1} + \\beta_2\\,\\hat{\\epsilon}_{t-2} + \\cdots + \\beta_h\\,\\hat{\\epsilon}_{t-h} + u_t\\]\nSe os resíduos forem autocorrelacionados, os \\(\\hat{\\beta}\\)s serão diferentes de zero.\n\\[\\begin{cases} H_0: \\beta_1 = \\beta_2 = \\cdots = \\beta_h = 0 \\\\ H_1: \\exists\\, i \\text{ tal que } \\beta_i \\neq 0 \\end{cases}\\]\nEstatística de teste: \\(LM_h = T \\times R^2 \\xrightarrow{d} \\chi^2_h\\).",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Diagnóstico de Resíduos</span>"
+    ]
+  },
+  {
+    "objectID": "cap08.html#teste-arch-lm",
+    "href": "cap08.html#teste-arch-lm",
+    "title": "8  Diagnóstico de Resíduos",
+    "section": "8.5 Teste ARCH-LM",
+    "text": "8.5 Teste ARCH-LM\nVerifica heterocedasticidade condicional dos resíduos. Parte-se da regressão auxiliar com os resíduos ao quadrado:\n\\[\\hat{\\epsilon}_t^2 = \\beta_1\\,\\hat{\\epsilon}_{t-1}^2 + \\beta_2\\,\\hat{\\epsilon}_{t-2}^2 + \\cdots + \\beta_h\\,\\hat{\\epsilon}_{t-h}^2 + u_t\\]\n\\[\\begin{cases} H_0: \\beta_1 = \\beta_2 = \\cdots = \\beta_h = 0 \\\\ H_1: \\exists\\, i \\text{ tal que } \\beta_i \\neq 0 \\end{cases}\\]\nEstatística de teste: \\(\\text{ARCH-LM}_h = T \\times R^2 \\xrightarrow{d} \\chi^2_h\\).\nSe \\(H_0\\) é rejeitada, a variância condicional não é constante — indício da necessidade de modelagem ARCH/GARCH.",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Diagnóstico de Resíduos</span>"
+    ]
+  },
+  {
+    "objectID": "cap09.html",
+    "href": "cap09.html",
+    "title": "9  Sazonalidade e Suavização",
+    "section": "",
+    "text": "9.1 Motivação\nNa abordagem tradicional, as séries de tempo são ajustadas por algoritmos determinísticos. A intuição é expurgar fatores que geram perturbações na série e obter uma noção mais precisa da sua trajetória. Dentre os algoritmos de suavização para filtrar a sazonalidade, focamos no uso de médias móveis.",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Sazonalidade e Suavização</span>"
+    ]
+  },
+  {
+    "objectID": "cap09.html#modelo-de-decomposição-clássico",
+    "href": "cap09.html#modelo-de-decomposição-clássico",
+    "title": "9  Sazonalidade e Suavização",
+    "section": "9.2 Modelo de Decomposição Clássico",
+    "text": "9.2 Modelo de Decomposição Clássico\nO modelo clássico assume que a série é o produto de quatro componentes:\n\\[y_t = C_t \\times S_t \\times T_t \\times U_t\\]\nem que:\n\\[\\begin{cases} C_t: & \\text{componente de ciclo de longo prazo} \\\\ S_t: & \\text{componente sazonal} \\\\ T_t: & \\text{componente de tendência} \\\\ U_t: & \\text{componente irregular} \\end{cases}\\]\nHipótese: o componente sazonal é fixo para subperíodos iguais.",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Sazonalidade e Suavização</span>"
+    ]
+  },
+  {
+    "objectID": "cap09.html#estimação-pela-média-móvel-tradicional",
+    "href": "cap09.html#estimação-pela-média-móvel-tradicional",
+    "title": "9  Sazonalidade e Suavização",
+    "section": "9.3 Estimação pela Média Móvel Tradicional",
+    "text": "9.3 Estimação pela Média Móvel Tradicional\nPara séries mensal e trimestral, o filtro de médias móveis é:\n\\[x_t = \\begin{cases} \\dfrac{0{,}5\\,y_{t-6} + y_{t-5} + \\cdots + y_{t+5} + 0{,}5\\,y_{t+6}}{12} & \\text{(mensal)} \\\\[8pt] \\dfrac{0{,}5\\,y_{t-2} + y_{t-1} + y_t + y_{t+1} + 0{,}5\\,y_{t+2}}{4} & \\text{(trimestral)} \\end{cases}\\]\nO filtro de médias móveis elimina os componentes sazonal (\\(S_t\\)) e irregular (\\(U_t\\)), de modo que \\(x_t = C_t \\times T_t\\). Dividindo a série original pela média móvel:\n\\[z_t \\equiv \\frac{y_t}{x_t} = \\frac{C_t \\times S_t \\times U_t \\times T_t}{C_t \\times T_t} = S_t \\times U_t\\]\nIntuição: ao dividir a série pela média móvel, isolamos os componentes de sazonalidade e irregular.",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Sazonalidade e Suavização</span>"
+    ]
+  },
+  {
+    "objectID": "cap09.html#estimação-dos-índices-sazonais",
+    "href": "cap09.html#estimação-dos-índices-sazonais",
+    "title": "9  Sazonalidade e Suavização",
+    "section": "9.4 Estimação dos Índices Sazonais",
+    "text": "9.4 Estimação dos Índices Sazonais\nO próximo passo é isolar os termos sazonais do componente irregular. Calculamos a média de \\(z_t\\) para cada subperíodo:\n\\[\\bar{v}_j = \\frac{\\displaystyle\\sum_{m=0}^{\\frac{T-j}{q}} z_{mq+j}}{\\dfrac{T-j}{q} + 1}, \\qquad j = 1, 2, \\ldots, q\\]\nem que \\(q\\) é o número de subperíodos (ex.: \\(q = 12\\) para séries mensais).\nPor fim, normalizamos os índices sazonais pela média geométrica:\n\\[v_j = \\frac{\\bar{v}_j}{\\left(\\displaystyle\\prod_{j=1}^{q} \\bar{v}_j\\right)^{1/q}}\\]\nA normalização fornece uma medida relativa do padrão sazonal, permitindo verificar quanto a série original se difere da série dessazonalizada.",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Sazonalidade e Suavização</span>"
+    ]
+  },
+  {
+    "objectID": "cap09.html#série-dessazonalizada",
+    "href": "cap09.html#série-dessazonalizada",
+    "title": "9  Sazonalidade e Suavização",
+    "section": "9.5 Série Dessazonalizada",
+    "text": "9.5 Série Dessazonalizada\nO passo final é dividir a série original pelo índice sazonal correspondente ao período \\(t\\):\n\\[s_{mq+j} = \\frac{y_{mq+j}}{v_j}\\]\nA série \\(s_t\\) está livre do padrão sazonal estimado e pode ser modelada com as técnicas ARMA apresentadas nos capítulos anteriores.",
+    "crumbs": [
+      "Modelos Estacionários",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Sazonalidade e Suavização</span>"
+    ]
+  },
+  {
+    "objectID": "cap10.html",
+    "href": "cap10.html",
+    "title": "10  Processos Não Estacionários I",
+    "section": "",
+    "text": "10.1 Motivação\nAté o momento, focamos em séries de retornos que tendem a ser estacionárias. Porém, em muitos estudos temos interesse em outras séries temporais como taxa de juros, câmbio, inflação e crescimento econômico. Quando a série temporal não é estacionária, não se pode estimá-la trivialmente.\nO procedimento básico é diferenciar a série tantas vezes quantas sejam necessárias para estacionarizá-la. De modo geral:\n\\[y_t = \\underbrace{\\text{tendência}}_{\\text{não estacionária}} + \\underbrace{\\text{componente estacionário}}_{\\text{modelável}} + \\underbrace{\\text{ruído}}_{}\\]",
+    "crumbs": [
+      "Processos Não Estacionários",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Processos Não Estacionários I</span>"
+    ]
+  },
+  {
+    "objectID": "cap10.html#séries-integradas",
+    "href": "cap10.html#séries-integradas",
+    "title": "10  Processos Não Estacionários I",
+    "section": "10.2 Séries Integradas",
+    "text": "10.2 Séries Integradas\nConsidere o modelo:\n\\[y_t = y_{t-1} + \\delta + \\epsilon_t\\]\nEste é um AR(1) com coeficiente \\(\\phi = 1\\), que não tem variância definida (viola a condição de estabilidade). Ao diferenciar a série:\n\\[\\Delta y_t = \\delta + \\epsilon_t\\]\né fácil verificar que a série diferenciada é estacionária.\n\n\n\n\n\n\nTipDefinição: Série Integrada\n\n\n\nUma série cuja estacionariedade é alcançada por diferenciação é chamada de tendência estocástica. Séries com tendência estocástica são chamadas séries integradas e denotadas por \\(I(d)\\), em que \\(d\\) é o número de diferenciações necessárias.\nQuando o termo de erro \\(\\epsilon_t\\) é estacionário, a série é chamada ARIMA(\\(p\\), \\(d\\), \\(q\\)).",
+    "crumbs": [
+      "Processos Não Estacionários",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Processos Não Estacionários I</span>"
+    ]
+  },
+  {
+    "objectID": "cap10.html#passeio-aleatório",
+    "href": "cap10.html#passeio-aleatório",
+    "title": "10  Processos Não Estacionários I",
+    "section": "10.3 Passeio Aleatório",
+    "text": "10.3 Passeio Aleatório\nPara \\(I(1)\\) com \\(\\delta = 0\\) (sem drift):\n\\[y_t = y_{t-1} + \\epsilon_t\\]\nReescrevendo recursivamente:\n\\[y_t = y_0 + \\sum_{i=1}^{t} \\epsilon_i\\]\nA previsão condicional é simplesmente a observação atual:\n\\[E_t(y_{t+h}) = y_t + \\sum_{h=1}^{H} E_t(\\epsilon_{t+h}) = y_t\\]\nA variância, a covariância e a autocorrelação dependem do tempo:\n\\[\\begin{aligned}\n\\text{Var}(y_t) &= t\\,\\sigma^2 \\\\\n\\text{Cov}(y_t, y_{t-j}) &= (t-j)\\,\\sigma^2 \\\\\n\\rho_j &= \\sqrt{1 - \\frac{j}{t}}\n\\end{aligned}\\]\n\n\n\n\n\n\nNoteNota\n\n\n\nEm um processo não estacionário, a autocorrelação demora a cair — a FAC amostral apresenta decaimento muito lento.",
+    "crumbs": [
+      "Processos Não Estacionários",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Processos Não Estacionários I</span>"
+    ]
+  },
+  {
+    "objectID": "cap10.html#passeio-aleatório-com-drift",
+    "href": "cap10.html#passeio-aleatório-com-drift",
+    "title": "10  Processos Não Estacionários I",
+    "section": "10.4 Passeio Aleatório com Drift",
+    "text": "10.4 Passeio Aleatório com Drift\nPara \\(I(1)\\) com \\(\\delta \\neq 0\\):\n\\[y_t = y_{t-1} + \\delta + \\epsilon_t \\quad \\Rightarrow \\quad y_t = y_0 + \\delta\\,t + \\sum_{i=1}^{t} \\epsilon_i\\]\n\\(y_t\\) depende de um componente determinístico (\\(\\delta\\,t\\)) e de um componente estocástico (\\(\\sum \\epsilon_i\\)). A previsão condicional é:\n\\[E_t(y_{t+h}) = y_t + \\delta\\,H\\]",
+    "crumbs": [
+      "Processos Não Estacionários",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Processos Não Estacionários I</span>"
+    ]
+  },
+  {
+    "objectID": "cap10.html#passeio-aleatório-com-ruído",
+    "href": "cap10.html#passeio-aleatório-com-ruído",
+    "title": "10  Processos Não Estacionários I",
+    "section": "10.5 Passeio Aleatório com Ruído",
+    "text": "10.5 Passeio Aleatório com Ruído\nAdicionando um ruído branco \\(\\eta_t\\) ao passeio aleatório puro:\n\\[y_t = y_0 + \\sum_{i=1}^{t} \\epsilon_i + \\eta_t\\]\nApós diferenciar: \\(\\Delta y_t = \\epsilon_t + \\Delta\\eta_t\\).\nEste modelo I(1) possui autocorrelação menor do que o passeio aleatório puro:\n\\[\\begin{aligned}\n\\text{Var}(y_t) &= t\\,\\sigma^2 + \\sigma_\\eta^2 \\\\\n\\text{Cov}(y_t, y_{t-j}) &= (t-j)\\,\\sigma^2 \\\\\n\\rho_j &= \\frac{(t-j)\\,\\sigma^2}{\\sqrt{(t\\,\\sigma^2 + \\sigma_\\eta^2)[(t-j)\\sigma^2 + \\sigma_\\eta^2]}} &lt; \\sqrt{1 - \\frac{j}{t}}\n\\end{aligned}\\]",
+    "crumbs": [
+      "Processos Não Estacionários",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Processos Não Estacionários I</span>"
+    ]
+  },
+  {
+    "objectID": "cap10.html#tendência-estacionária",
+    "href": "cap10.html#tendência-estacionária",
+    "title": "10  Processos Não Estacionários I",
+    "section": "10.6 Tendência Estacionária",
+    "text": "10.6 Tendência Estacionária\nConsidere o modelo:\n\\[y_t = y_0 + \\delta\\,t + \\psi(L)\\,\\epsilon_t\\]\nem que \\(f(t) = y_0 + \\delta\\,t\\) é chamada de tendência determinística e \\(\\psi(L)\\) é um polinômio no operador de defasagem que captura a estrutura dinâmica estocástica.\nAo diferenciar:\n\\[\\Delta y_t = (1-L)\\,y_t = \\delta + (1-L)\\,\\psi(L)\\,\\epsilon_t\\]\n\n\n\n\n\n\nImportantAtenção\n\n\n\nA diferenciação de uma série com tendência estacionária não é a melhor abordagem — os resíduos diferenciados divergem de um ruído branco. Veremos o tratamento correto no próximo capítulo.",
+    "crumbs": [
+      "Processos Não Estacionários",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Processos Não Estacionários I</span>"
+    ]
+  },
+  {
+    "objectID": "cap10.html#modelo-geral",
+    "href": "cap10.html#modelo-geral",
+    "title": "10  Processos Não Estacionários I",
+    "section": "10.7 Modelo Geral",
+    "text": "10.7 Modelo Geral\nO modelo mais geral inclui tendência determinística e estocástica além de erros ARMA(\\(p\\), \\(q\\)):\n\\[y_t = y_0 + \\delta\\,t + \\psi(L)\\,\\eta_t + \\sum_{i=1}^{t} \\epsilon_i\\]\nem que \\(\\eta_t\\) é um ruído branco.",
+    "crumbs": [
+      "Processos Não Estacionários",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Processos Não Estacionários I</span>"
+    ]
+  },
+  {
+    "objectID": "cap11.html",
+    "href": "cap11.html",
+    "title": "11  Processos Não Estacionários II e Teste de Dickey-Fuller",
+    "section": "",
+    "text": "11.1 Recapitulação\nNa aula anterior vimos os modelos não estacionários de tendência estocástica (Passeio Aleatório e suas variações), também chamados de diferença estacionária, pois ao diferenciar a série obtemos um processo estacionário com resíduos ruído branco.\nNo caso da tendência estacionária, a diferenciação também torna a série estacionária, mas os resíduos divergem de um ruído branco. Portanto, é de extrema importância avaliar o tipo de tendência da série antes de tratá-la.",
+    "crumbs": [
+      "Processos Não Estacionários",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Processos Não Estacionários II e Teste de Dickey-Fuller</span>"
+    ]
+  },
+  {
+    "objectID": "cap11.html#remoção-da-tendência-determinística",
+    "href": "cap11.html#remoção-da-tendência-determinística",
+    "title": "11  Processos Não Estacionários II e Teste de Dickey-Fuller",
+    "section": "11.2 Remoção da Tendência Determinística",
+    "text": "11.2 Remoção da Tendência Determinística\nIntuição: estimar uma regressão de \\(y_t\\) contra \\(t\\) e modelar os resíduos separadamente.\nFormalmente:\n\nEstimar a regressão: \\[y_t = \\delta_0 + \\delta_1\\,t + \\delta_2\\,t^2 + \\cdots + \\delta_n\\,t^n + \\epsilon_t\\] em que \\(e_t = \\psi(L)\\,\\epsilon_t\\). Armazenar os resíduos estimados \\(\\hat{e}_t\\).\nEstimar um modelo ARMA(\\(p\\), \\(q\\)) a partir dos resíduos estimados.\nPara determinar \\(n\\), usar os testes \\(t\\) e \\(F\\) convencionais, estimando com \\(n\\) máximo e reduzindo até que os parâmetros rejeitem a hipótese nula.",
+    "crumbs": [
+      "Processos Não Estacionários",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Processos Não Estacionários II e Teste de Dickey-Fuller</span>"
+    ]
+  },
+  {
+    "objectID": "cap11.html#intuição-do-teste-de-raiz-unitária",
+    "href": "cap11.html#intuição-do-teste-de-raiz-unitária",
+    "title": "11  Processos Não Estacionários II e Teste de Dickey-Fuller",
+    "section": "11.3 Intuição do Teste de Raiz Unitária",
+    "text": "11.3 Intuição do Teste de Raiz Unitária\nA ordem de integração \\(I(d)\\) corresponde ao número de raízes unitárias da série temporal. Os Testes de Raiz Unitária verificam \\(H_0: \\phi = 1\\) no modelo AR(1), e também ajudam a distinguir se a série possui tendência determinística ou estocástica.",
+    "crumbs": [
+      "Processos Não Estacionários",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Processos Não Estacionários II e Teste de Dickey-Fuller</span>"
+    ]
+  },
+  {
+    "objectID": "cap11.html#teste-de-dickey-fuller-df",
+    "href": "cap11.html#teste-de-dickey-fuller-df",
+    "title": "11  Processos Não Estacionários II e Teste de Dickey-Fuller",
+    "section": "11.4 Teste de Dickey-Fuller (DF)",
+    "text": "11.4 Teste de Dickey-Fuller (DF)\nPartindo de:\n\\[\\Delta y_t = \\alpha\\,y_{t-1} + \\epsilon_t, \\quad \\text{em que } \\alpha = \\phi - 1\\]\nTestar \\(H_0: \\alpha = 0\\) é equivalente a testar \\(H_0: \\phi = 1\\).\n\n\n\n\n\n\nImportantDistribuição não convencional\n\n\n\nSob \\(H_0\\), a estatística \\(\\hat{\\tau}\\) não segue a distribuição \\(t\\)-Student. Simulações de Monte Carlo mostram que a distribuição é assimétrica. Dickey and Fuller (1979) recalcularam os valores críticos para esses casos.\n\n\n\n11.4.1 Equações do teste\nDickey e Fuller (1979) consideraram três especificações, dependendo da presença de drift e/ou tendência determinística:\n\\[\\begin{aligned}\n\\Delta y_t &= \\alpha\\,y_{t-1} + \\epsilon_t & &\\rightarrow \\hat{\\tau} \\\\\n\\Delta y_t &= \\mu + \\alpha\\,y_{t-1} + \\epsilon_t & &\\rightarrow \\hat{\\tau}_\\mu \\\\\n\\Delta y_t &= \\mu + \\delta\\,t + \\alpha\\,y_{t-1} + \\epsilon_t & &\\rightarrow \\hat{\\tau}_\\tau\n\\end{aligned}\\]\nOs \\(\\tau\\) críticos foram mapeados por simulações de Monte Carlo com amostras variando de \\(T = 25\\) até \\(\\infty\\).\n\n\n\n\n\n\nNoteNota importante\n\n\n\nUma série com tendência estacionária não tem raiz unitária (rejeita \\(H_0: \\alpha = 0\\)) e o coeficiente \\(\\delta\\) é significativo.\n\n\n\n\n11.4.2 Passos do teste\n\nCalcular \\(\\hat{\\alpha}\\): \\[\\hat{\\alpha} = \\frac{\\sum_{t=1}^{T} y_{t-1}\\,\\Delta y_t}{\\sum_{t=1}^{T} y_{t-1}^2} - 1\\]\nCalcular a variância amostral: \\[S^2 = \\frac{1}{T-1} \\sum_{t=1}^{T}(\\Delta y_t - \\hat{\\alpha}\\,y_{t-1})^2\\]\nCalcular o desvio-padrão de \\(\\hat{\\alpha}\\): \\[s(\\hat{\\alpha}) = \\frac{S}{\\sqrt{\\sum_{t=1}^{T} y_{t-1}^2}}\\]\nCalcular a estatística do teste: \\[\\hat{\\tau} = \\frac{\\hat{\\alpha}}{s(\\hat{\\alpha})}\\]\n\nO critério de rejeição é: se \\(\\hat{\\tau} &lt; \\tau_{\\text{crítico}}\\) (valores negativos), rejeita-se \\(H_0\\) — não há raiz unitária.\n\n\n\n\nDickey, David A., and Wayne A. Fuller. 1979. “Distribution of the Estimators for Autoregressive Time Series with a Unit Root.” Journal of the American Statistical Association 74 (366): 427–31.",
+    "crumbs": [
+      "Processos Não Estacionários",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Processos Não Estacionários II e Teste de Dickey-Fuller</span>"
+    ]
+  },
+  {
+    "objectID": "cap12.html",
+    "href": "cap12.html",
+    "title": "12  Testes de Raiz Unitária Avançados",
+    "section": "",
+    "text": "12.1 Dickey-Fuller Aumentado (ADF)\nO teste DF original pressupõe que o erro é ruído branco. Na prática, o erro frequentemente é um processo estacionário qualquer. Suponha \\(y_t\\) um AR(\\(p\\)):\n\\[y_t = \\mu + \\phi_1\\,y_{t-1} + \\cdots + \\phi_{p-1}\\,y_{t-p+1} + \\phi_p\\,y_{t-p} + \\epsilon_t\\]\nDiferenciando e usando álgebra, obtemos a especificação do Dickey-Fuller Aumentado (ADF):\n\\[\\Delta y_t = \\mu + \\alpha\\,y_{t-1} + \\sum_{i=1}^{p-1} \\lambda_i\\,\\Delta y_{t-i} + \\epsilon_t\\]\nem que \\(\\alpha = -\\left[1 - \\sum_{i=1}^{p} \\phi_i\\right]\\) e \\(\\lambda_i = -\\sum_{j=i}^{p-1} \\phi_{j+1}\\).",
+    "crumbs": [
+      "Processos Não Estacionários",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Testes de Raiz Unitária Avançados</span>"
+    ]
+  },
+  {
+    "objectID": "cap12.html#dickey-fuller-aumentado-adf",
+    "href": "cap12.html#dickey-fuller-aumentado-adf",
+    "title": "12  Testes de Raiz Unitária Avançados",
+    "section": "",
+    "text": "TipContribuição de Said e Dickey (1984)\n\n\n\nMesmo que \\(y_t\\) siga um processo mais complexo com componentes MA, Dickey and Fuller (1979) e Said e Dickey (1984) mostram que modelos ARIMA(\\(m\\), \\(1\\), \\(n\\)) são bem aproximados por um ARIMA(\\(p\\), \\(1\\), \\(0\\)), em que \\(p\\) é o número de defasagens do AR necessárias para que os resíduos sejam ruído branco. Os valores críticos do teste DF padrão continuam válidos.",
+    "crumbs": [
+      "Processos Não Estacionários",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Testes de Raiz Unitária Avançados</span>"
+    ]
+  },
+  {
+    "objectID": "cap12.html#teste-de-phillips-perron-pp",
+    "href": "cap12.html#teste-de-phillips-perron-pp",
+    "title": "12  Testes de Raiz Unitária Avançados",
+    "section": "12.2 Teste de Phillips-Perron (PP)",
+    "text": "12.2 Teste de Phillips-Perron (PP)\nO teste de Phillips and Perron (1988) verifica a presença de raiz unitária independentemente das ordens \\(p\\) e \\(q\\) de um ARIMA(\\(p\\), \\(1\\), \\(q\\)), sendo consistente mesmo com variáveis defasadas e correlação serial nos erros.\nAs equações do teste são as mesmas do DF, mas a estatística é corrigida para heterocedasticidade e autocorrelação de forma não paramétrica. Os passos são:\n\nEstimar as médias amostrais: \\[\\bar{y} = \\frac{\\sum_{t=1}^{T} y_t}{T}; \\qquad \\bar{y}_{-1} = \\frac{\\sum_{t=1}^{T} y_{t-1}}{T}\\]\nEstimar \\(\\hat{\\alpha}\\): \\[\\hat{\\alpha} = \\frac{\\sum_{t=1}^{T}(y_{t-1} - \\bar{y}_{-1})(y_t - \\bar{y})}{\\sum_{t=1}^{T}(y_{t-1} - \\bar{y}_{-1})^2} - 1\\]\nEstimar o drift: \\[\\hat{\\mu} = \\bar{y} - (\\hat{\\alpha} + 1)\\,\\bar{y}_{-1}\\]\nEstimar a variância: \\[\\hat{\\sigma}^2 = \\frac{\\sum_{t=1}^{T}\\hat{u}_t^2}{T}\\]\nEstimar o desvio-padrão de \\(\\hat{\\alpha}\\): \\[s(\\hat{\\alpha}) = \\frac{\\hat{\\sigma}}{\\sqrt{\\sum_{t=1}^{T} y_{t-1}^2}}\\]\nCalcular a estatística DF: \\(\\hat{\\tau}_\\mu = \\hat{\\alpha}/s(\\hat{\\alpha})\\).\nEstimar a variância de longo prazo (HAC): \\[\\hat{v}^2 = \\hat{\\sigma}^2 + \\frac{2}{T} \\sum_{j=1}^{M} \\omega\\!\\left(\\frac{j}{M+1}\\right) \\sum_{t=j+1}^{T} \\hat{u}_t\\,\\hat{u}_{t-j}\\]\nCalcular a estatística de Phillips-Perron: \\[\\hat{z}_{t,\\mu} = \\hat{\\tau}_\\mu\\left(\\frac{\\hat{\\sigma}}{\\hat{v}}\\right) - \\frac{1}{2}\\left(\\frac{\\hat{v}^2 - \\hat{\\sigma}^2}{\\hat{v}\\sqrt{T^{-2}\\sum_{t=1}^{T} y_{t-1}^2}}\\right)\\]\n\n\n\n\n\n\n\nNoteLimitação\n\n\n\nO teste PP é problemático quando \\(\\alpha\\) é muito próximo de zero, apresentando baixo poder (baixa probabilidade de rejeitar \\(H_0\\) quando ela é falsa).",
+    "crumbs": [
+      "Processos Não Estacionários",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Testes de Raiz Unitária Avançados</span>"
+    ]
+  },
+  {
+    "objectID": "cap12.html#teste-kpss",
+    "href": "cap12.html#teste-kpss",
+    "title": "12  Testes de Raiz Unitária Avançados",
+    "section": "12.3 Teste KPSS",
+    "text": "12.3 Teste KPSS\nO teste de Kwiatkowski et al. (1992) inverte as hipóteses dos testes tradicionais:\n\\[\\begin{aligned}\nH_0&: y_t \\sim I(0) \\quad \\text{(estacionário)} \\\\\nH_1&: y_t \\sim I(1)\n\\end{aligned}\\]\nIntuição: o teste complementa os testes tradicionais, incorporando a intuição econômica dos processos. Considera o sistema:\n\\[\\begin{aligned}\ny_t &= x_t + u_t \\\\\nx_t &= x_{t-1} + \\delta_t + v_t \\\\\n\\delta_t &= \\delta_{t-1} + \\zeta_t\n\\end{aligned}\\]\nem que \\(\\zeta_t\\) é ruído branco. O objetivo é verificar a variância do passeio aleatório \\(x_t\\):\n\\[\\begin{aligned}\nH_0&: \\sigma_v^2 = 0 \\\\\nH_1&: \\sigma_v^2 &gt; 0\n\\end{aligned}\\]\nNão rejeitar \\(H_0\\) fornece evidência adicional de que a série não possui raiz unitária.",
+    "crumbs": [
+      "Processos Não Estacionários",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Testes de Raiz Unitária Avançados</span>"
+    ]
+  },
+  {
+    "objectID": "cap12.html#quebra-estrutural",
+    "href": "cap12.html#quebra-estrutural",
+    "title": "12  Testes de Raiz Unitária Avançados",
+    "section": "12.4 Quebra Estrutural",
+    "text": "12.4 Quebra Estrutural\nA análise de quebra estrutural avalia três hipóteses para a série temporal: mudança de nível, mudança de inclinação, ou ambas. Considere um passeio aleatório com drift, avaliando a quebra em \\(T_b\\):\n\n12.4.1 Caso I — Mudança de Nível\n\\[\\begin{aligned}\nH_0^A&: y_t = \\mu + y_{t-1} + d_1\\,DP_t + \\epsilon_t \\quad \\text{(raiz unitária com choque de nível permanente)} \\\\\nH_1^A&: y_t = \\mu + \\delta\\,t + d_2\\,DL_t + \\epsilon_t \\quad \\text{(tendência estacionária com mudança permanente de nível)}\n\\end{aligned}\\]\nem que \\(DP_t = \\mathbf{1}\\{t = T_b + 1\\}\\) e \\(DL_t = \\mathbf{1}\\{t &gt; T_b\\}\\).\n\n\n12.4.2 Caso II — Mudança de Inclinação\n\\[\\begin{aligned}\nH_0^B&: y_t = \\mu + y_{t-1} + d_2\\,DL_t + \\epsilon_t \\\\\nH_1^B&: y_t = \\mu + \\delta\\,t + d_3\\,DS_t + \\epsilon_t, \\quad DS_t = (t - T_b)\\,\\mathbf{1}\\{t &gt; T_b\\}\n\\end{aligned}\\]\n\n\n12.4.3 Caso III — Mudança Transitória + Permanente\n\\[\\begin{aligned}\nH_0^C&: y_t = \\mu + y_{t-1} + d_1\\,DP_t + d_2\\,DL_t + \\epsilon_t \\\\\nH_1^C&: y_t = \\mu + \\delta\\,t + d_2\\,DL_t + d_3\\,DS_t + \\epsilon_t\n\\end{aligned}\\]\n\n\n12.4.4 Procedimento\n\nObter os resíduos \\(\\hat{y}_t^h\\) para os casos \\(h = A, B, C\\).\nEstimar a regressão: \\[\\Delta \\hat{y}_t^h = \\alpha\\,\\hat{y}_{t-1}^h + \\sum_{i=1}^{p} \\lambda_i\\,\\Delta\\hat{y}_{t-i}^h + \\epsilon_t\\]\nComparar a estatística \\(t\\) de \\(\\hat{\\alpha}\\) com os valores críticos de Perron (1989).",
+    "crumbs": [
+      "Processos Não Estacionários",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Testes de Raiz Unitária Avançados</span>"
+    ]
+  },
+  {
+    "objectID": "cap12.html#decomposição-de-beveridge-nelson",
+    "href": "cap12.html#decomposição-de-beveridge-nelson",
+    "title": "12  Testes de Raiz Unitária Avançados",
+    "section": "12.5 Decomposição de Beveridge-Nelson",
+    "text": "12.5 Decomposição de Beveridge-Nelson\nMotivação: separar o efeito cíclico de curto prazo da tendência de longo prazo da série (ex.: uma queda no PIB é ciclo ou tendência?).\nPara um ARIMA(\\(p\\), \\(1\\), \\(q\\)) com drift, usando a decomposição matemática \\(\\psi(L) = \\psi(1) + (1-L)\\psi^*(L)\\):\n\\[y_t = y_0 + \\delta\\,t + \\psi(1)\\sum_{j=1}^{t}\\epsilon_j + \\psi^*(L)(\\epsilon_t - \\epsilon_0)\\]\nA primeira parte é um passeio aleatório (componente permanente):\n\\[p_t = p_{t-1} + \\delta + \\psi(1)\\,\\epsilon_t\\]\nA variância \\(\\psi(1)^2\\sigma^2\\) do componente permanente tem interpretação econômica relevante:\n\n\\(\\psi(1) &gt; 1\\): ciclo tende a suavizar os choques de longo prazo.\n\\(\\psi(1) &lt; 1\\): ciclo tende a acentuar os choques sobre \\(p_t\\).\n\n\n12.5.1 Operacionalização\n\nEstimar o modelo ARIMA(\\(p\\), \\(1\\), \\(q\\)) e obter \\(\\hat{\\psi}(L)\\), \\(\\hat{\\epsilon}_t\\), \\(\\hat{\\delta}\\).\nCalcular \\(\\hat{\\psi}(1) = \\sum_{j=0}^{\\infty} \\hat{\\psi}_j\\).\nCalcular o componente permanente: \\(\\hat{p}_t = \\hat{\\delta} + \\hat{p}_{t-1} + \\hat{\\psi}(1)\\,\\hat{\\epsilon}_t\\).\nCalcular o componente cíclico: \\(\\hat{c}_t = y_t - \\hat{p}_t\\).\n\n\n\n\n\nDickey, David A., and Wayne A. Fuller. 1979. “Distribution of the Estimators for Autoregressive Time Series with a Unit Root.” Journal of the American Statistical Association 74 (366): 427–31.\n\n\nKwiatkowski, Denis, Peter C. B. Phillips, Peter Schmidt, and Yongcheol Shin. 1992. “Testing the Null Hypothesis of Stationarity Against the Alternative of a Unit Root.” Journal of Econometrics 54: 159–78.\n\n\nPhillips, Peter C. B., and Pierre Perron. 1988. “Testing for a Unit Root in Time Series Regression.” Biometrika 75 (2): 335–46.",
+    "crumbs": [
+      "Processos Não Estacionários",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Testes de Raiz Unitária Avançados</span>"
+    ]
+  },
+  {
+    "objectID": "cap13.html",
+    "href": "cap13.html",
+    "title": "13  Vetores Autoregressivos (VAR) — Introdução",
+    "section": "",
+    "text": "13.1 Motivação\nConforme discutimos no curso, modelos univariados são limitados. A intuição de um VAR é permitir que diversas variáveis sejam modeladas simultaneamente por meio de um sistema de equações.",
+    "crumbs": [
+      "Modelos Multivariados (VAR)",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Vetores Autoregressivos (VAR) — Introdução</span>"
+    ]
+  },
+  {
+    "objectID": "cap13.html#forma-estrutural",
+    "href": "cap13.html#forma-estrutural",
+    "title": "13  Vetores Autoregressivos (VAR) — Introdução",
+    "section": "13.2 Forma Estrutural",
+    "text": "13.2 Forma Estrutural\nO VAR estrutural é dado por:\n\\[AX_t = B_0 + \\sum_{i=1}^{p} B_i\\,X_{t-i} + B\\,\\epsilon_t\\]\nem que:\n\n\\(A\\): matriz de restrições (\\(m \\times n\\))\n\\(X_t\\): vetor de variáveis endógenas (\\(n \\times 1\\))\n\\(B_0\\): vetor de constantes (\\(n \\times 1\\))\n\\(B_i\\): matrizes de coeficientes (\\(m \\times n\\))\n\\(B\\): matriz diagonal (\\(m \\times n\\))\n\\(\\epsilon_t\\): vetor de choques estruturais (\\(n \\times 1\\)), \\(\\epsilon_t \\sim \\text{IID}(0, I_n)\\)\n\nOs choques estruturais afetam diferentemente cada variável do sistema.",
+    "crumbs": [
+      "Modelos Multivariados (VAR)",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Vetores Autoregressivos (VAR) — Introdução</span>"
+    ]
+  },
+  {
+    "objectID": "cap13.html#forma-reduzida",
+    "href": "cap13.html#forma-reduzida",
+    "title": "13  Vetores Autoregressivos (VAR) — Introdução",
+    "section": "13.3 Forma Reduzida",
+    "text": "13.3 Forma Reduzida\nNa prática, estimamos a forma reduzida do VAR, pré-multiplicando por \\(A^{-1}\\):\n\\[\\begin{aligned}\nX_t &= A^{-1}B_0 + \\sum_{i=1}^{p} A^{-1}B_i\\,X_{t-i} + A^{-1}B\\,\\epsilon_t \\\\\n&= \\Phi_0 + \\sum_{i=1}^{p} \\Phi_i\\,X_{t-i} + e_t\n\\end{aligned}\\]\nPara um sistema bivariado \\(\\{y_t, z_t\\}\\), um exemplo de forma estrutural é:\n\\[\\begin{aligned}\ny_t &= b_{10} - a_{12}\\,z_t + b_{11}\\,y_{t-1} + b_{12}\\,z_{t-1} + \\sigma_y\\,\\epsilon_{yt} \\\\\nz_t &= b_{20} - a_{21}\\,y_t + b_{21}\\,y_{t-1} + b_{22}\\,z_{t-1} + \\sigma_z\\,\\epsilon_{zt}\n\\end{aligned}\\]\nAs variáveis \\(y_t\\) e \\(z_t\\) se afetam mutuamente — há um efeito feedback que inviabiliza a estimação direta. Hipóteses de trabalho:\n\n\\(y_t\\) e \\(z_t\\) são estacionários.\n\\(\\epsilon_{yt} \\sim \\text{RB}(0,1)\\) e \\(\\epsilon_{zt} \\sim \\text{RB}(0,1)\\).\n\\(\\epsilon_{yt} \\perp \\epsilon_{zt}\\) (covariância nula).\n\n\n\n\n\n\n\nImportantQuestão central dos modelos VAR\n\n\n\nA grande questão é se, a partir da forma reduzida, é possível recuperar os parâmetros da forma estrutural. Somente por meio de modelos estruturais é possível formular políticas econômicas cujos resultados estejam em conformidade com o esperado.",
+    "crumbs": [
+      "Modelos Multivariados (VAR)",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Vetores Autoregressivos (VAR) — Introdução</span>"
+    ]
+  },
+  {
+    "objectID": "cap13.html#inclusão-de-variáveis-exógenas",
+    "href": "cap13.html#inclusão-de-variáveis-exógenas",
+    "title": "13  Vetores Autoregressivos (VAR) — Introdução",
+    "section": "13.4 Inclusão de Variáveis Exógenas",
+    "text": "13.4 Inclusão de Variáveis Exógenas\nCom variáveis exógenas \\(Z_t\\):\n\\[X_t = \\Phi_0 + \\sum_{i=1}^{p} \\Phi_i\\,X_{t-i} + G\\,Z_t + e_t\\]\nem que \\(G\\) é uma matriz de coeficientes \\(n \\times g\\) e \\(Z_t\\) é um vetor de variáveis exógenas.\nDiferenças entre modelos univariados e multivariados:\n\nUnivariados: foco em previsão.\nMultivariados: foco na trajetória da série dado um choque estrutural.",
+    "crumbs": [
+      "Modelos Multivariados (VAR)",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Vetores Autoregressivos (VAR) — Introdução</span>"
+    ]
+  },
+  {
+    "objectID": "cap13.html#especificação-do-modelo-critérios-de-informação",
+    "href": "cap13.html#especificação-do-modelo-critérios-de-informação",
+    "title": "13  Vetores Autoregressivos (VAR) — Introdução",
+    "section": "13.5 Especificação do Modelo — Critérios de Informação",
+    "text": "13.5 Especificação do Modelo — Critérios de Informação\nA especificação da ordem \\(p\\) pode ser feita pelos critérios de informação multivariados, com estrutura:\n\\[Cr(m) = \\ln|\\hat{\\Gamma}_0| + c_\\tau\\,\\phi_m\\]\nem que \\(\\hat{\\Gamma}_0 = \\frac{\\sum_{t=1}^{T} \\hat{e}_t\\,\\hat{e}_t'}{T}\\).\nLütkepohl (2005) mostra que \\(\\hat{p}(\\text{BIC}) \\leq \\hat{p}(\\text{HQ}) \\leq \\hat{p}(\\text{AIC})\\).",
+    "crumbs": [
+      "Modelos Multivariados (VAR)",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Vetores Autoregressivos (VAR) — Introdução</span>"
+    ]
+  },
+  {
+    "objectID": "cap13.html#teste-de-hipóteses-razão-de-verossimilhança",
+    "href": "cap13.html#teste-de-hipóteses-razão-de-verossimilhança",
+    "title": "13  Vetores Autoregressivos (VAR) — Introdução",
+    "section": "13.6 Teste de Hipóteses — Razão de Verossimilhança",
+    "text": "13.6 Teste de Hipóteses — Razão de Verossimilhança\nPara comparar um modelo restrito com um modelo irrestrito:\n\nSe \\(LR\\) for grande \\(\\Rightarrow\\) restrições prejudicam muito o ajuste. Rejeita-se \\(H_0\\).\nSe \\(LR\\) for pequeno \\(\\Rightarrow\\) restrições são razoáveis. Não se rejeita \\(H_0\\).\n\n\n\n\n\nLütkepohl, Helmut. 2005. New Introduction to Multiple Time Series Analysis. Springer.",
+    "crumbs": [
+      "Modelos Multivariados (VAR)",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Vetores Autoregressivos (VAR) — Introdução</span>"
+    ]
+  },
+  {
+    "objectID": "cap14.html",
+    "href": "cap14.html",
+    "title": "14  VAR — Inferência, Previsão e Análise de Resíduos",
+    "section": "",
+    "text": "14.1 Inferência com Variáveis Não Estacionárias\nMesmo no mundo multivariado, continuamos a analisar a estacionariedade das séries. O procedimento padrão consiste em verificar se os autovalores do sistema estão dentro do círculo unitário.\nNa presença de variáveis não estacionárias, é preciso transformar o modelo de forma que os coeficientes sejam multiplicados por variáveis estacionárias.\nExemplo: suponha \\(y_t \\sim I(1)\\) e \\(z_t \\sim I(1)\\); tomando a 1ª linha de um VAR(2):\n\\[y_t = \\phi_{11,1}\\,y_{t-1} + \\phi_{12,1}\\,z_{t-1} + \\phi_{11,2}\\,y_{t-2} + \\phi_{12,2}\\,z_{t-2} + e_{yt}\\]\nAdicionando e subtraindo \\(\\phi_{11,2}\\,y_{t-1}\\) e \\(\\phi_{12,2}\\,z_{t-1}\\):\n\\[y_t = (\\phi_{11,1} + \\phi_{11,2})\\,y_{t-1} + (\\phi_{12,1} + \\phi_{12,2})\\,z_{t-1} - \\phi_{11,2}\\,\\Delta y_{t-1} - \\phi_{12,2}\\,\\Delta z_{t-1} + e_{yt}\\]\nComo \\(\\Delta y_{t-1}\\) e \\(\\Delta z_{t-1}\\) são estacionários, é possível fazer inferência sobre os coeficientes \\(\\phi_{11,2}\\) e \\(\\phi_{12,2}\\).",
+    "crumbs": [
+      "Modelos Multivariados (VAR)",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>VAR — Inferência, Previsão e Análise de Resíduos</span>"
+    ]
+  },
+  {
+    "objectID": "cap14.html#previsão",
+    "href": "cap14.html#previsão",
+    "title": "14  VAR — Inferência, Previsão e Análise de Resíduos",
+    "section": "14.2 Previsão",
+    "text": "14.2 Previsão\nA previsão \\(h\\) passos à frente de um VAR é:\n\\[E(X_{t+h} \\mid I_t) = X_{t+h|t} = \\Phi_1\\,X_{t+h-1|t} + \\Phi_2\\,X_{t+h-2|t} + \\cdots + \\Phi_p\\,X_{t+h-p|t}\\]\n\n\n\n\n\n\nNoteNota\n\n\n\nSe o processo for estacionário, a incerteza sobre a previsão é limitada — os erros de previsão de horizontes mais distantes têm variância com limite bem definido.\nNa presença de variáveis exógenas, projetam-se essas variáveis e realiza-se a previsão do VAR condicional a essa projeção.",
+    "crumbs": [
+      "Modelos Multivariados (VAR)",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>VAR — Inferência, Previsão e Análise de Resíduos</span>"
+    ]
+  },
+  {
+    "objectID": "cap14.html#análise-de-resíduos",
+    "href": "cap14.html#análise-de-resíduos",
+    "title": "14  VAR — Inferência, Previsão e Análise de Resíduos",
+    "section": "14.3 Análise de Resíduos",
+    "text": "14.3 Análise de Resíduos\n\n14.3.1 Teste de Ljung-Box Multivariado\nMesma lógica do caso univariado, mas testamos a correlação cruzada entre os erros:\n\\[\\begin{cases} H_0: E(e_t\\,e_{t-j}') = 0, \\quad \\forall\\, j = 1, 2, \\ldots, J &gt; p \\\\ H_1: E(e_t\\,e_{t-j}') \\neq 0 \\text{ para algum } j \\end{cases}\\]\nEstatística de teste:\n\\[Q = T \\sum_{j=1}^{J} \\text{tr}\\!\\left(\\hat{\\Gamma}_j\\,\\hat{\\Gamma}_0^{-1}\\,\\hat{\\Gamma}_j'\\,\\hat{\\Gamma}_0^{-1}\\right) \\sim \\chi^2_{n^2(J-p)}\\]\n\n\n14.3.2 Teste de Breusch-Godfrey\nTesta a autocorrelação dos resíduos estimando:\n\\[\\hat{e}_t = \\Theta_1\\,\\hat{e}_{t-1} + \\Theta_2\\,\\hat{e}_{t-2} + \\cdots + \\Theta_h\\,\\hat{e}_{t-h} + u_t\\]\n\\[\\begin{cases} H_0: \\Theta_1 = \\Theta_2 = \\cdots = \\Theta_h = 0 \\\\ H_1: \\exists\\, i \\text{ tal que } \\Theta_i \\neq 0 \\end{cases}\\]\n\n\n14.3.3 Normalidade dos Resíduos\nVersão multivariada do teste de Jarque-Bera. Define-se:\n\\[m_3 = (m_{31}, m_{32}, \\ldots, m_{3n})', \\quad m_{3i} = \\frac{\\sum_{t=1}^{T} e_{it}^3}{T}\\]\n\\[m_4 = (m_{41}, m_{42}, \\ldots, m_{4n})', \\quad m_{4i} = \\frac{\\sum_{t=1}^{T} e_{it}^4}{T}\\]\nSob normalidade:\n\\[\\sqrt{T}\\begin{pmatrix} m_3 \\\\ m_4 - 3_n \\end{pmatrix} \\sim \\mathcal{N}\\!\\left(0,\\begin{pmatrix} 6I_n & 0 \\\\ 0 & 24I_n \\end{pmatrix}\\right)\\]",
+    "crumbs": [
+      "Modelos Multivariados (VAR)",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>VAR — Inferência, Previsão e Análise de Resíduos</span>"
+    ]
+  },
+  {
+    "objectID": "cap15.html",
+    "href": "cap15.html",
+    "title": "15  VAR — Função de Impulso-Resposta (IRF)",
+    "section": "",
+    "text": "15.1 Motivação\nNão é possível recuperar diretamente os parâmetros da forma estrutural do VAR a partir da forma reduzida. A Função de Impulso-Resposta (IRF) impõe restrições na matriz de coeficientes \\(A\\) de forma a resolver esse problema.",
+    "crumbs": [
+      "Modelos Multivariados (VAR)",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>VAR — Função de Impulso-Resposta (IRF)</span>"
+    ]
+  },
+  {
+    "objectID": "cap15.html#decomposição-de-cholesky-sims-1980",
+    "href": "cap15.html#decomposição-de-cholesky-sims-1980",
+    "title": "15  VAR — Função de Impulso-Resposta (IRF)",
+    "section": "15.2 Decomposição de Cholesky — Sims (1980)",
+    "text": "15.2 Decomposição de Cholesky — Sims (1980)\nSims (1980) propôs assumir que o efeito feedback é limitado, com base na teoria econômica. Por exemplo, para um sistema bivariado \\(\\{y_t, z_t\\}\\):\n\\[\\begin{aligned}\ny_t &= b_{10} + b_{11}\\,y_{t-1} + b_{12}\\,z_{t-1} + e_{yt} \\\\\nz_t &= b_{20} - a_{21}\\,y_t + b_{21}\\,y_{t-1} + b_{22}\\,z_{t-1} + e_{zt}\n\\end{aligned}\\]\nA restrição imposta é que \\(z_t\\) não afeta contemporaneamente \\(y_t\\), ou seja, \\(a_{12} = 0\\). A ordem das equações impacta o sentido das restrições impostas.",
+    "crumbs": [
+      "Modelos Multivariados (VAR)",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>VAR — Função de Impulso-Resposta (IRF)</span>"
+    ]
+  },
+  {
+    "objectID": "cap15.html#recuperando-os-parâmetros-estruturais",
+    "href": "cap15.html#recuperando-os-parâmetros-estruturais",
+    "title": "15  VAR — Função de Impulso-Resposta (IRF)",
+    "section": "15.3 Recuperando os Parâmetros Estruturais",
+    "text": "15.3 Recuperando os Parâmetros Estruturais\nPara a matriz de erros, obtemos:\n\\[\\begin{aligned}\n\\text{Var}(e_1) &= \\sigma_y^2 \\\\\n\\text{Var}(e_2) &= \\sigma_z^2 + a_{21}^2\\,\\sigma_y^2 \\\\\n\\text{Cov}(e_1, e_2) &= -a_{21}\\,\\sigma_y^2\n\\end{aligned}\\]\nPara a matriz de coeficientes, o sistema bivariado fornece:\n\\[\\begin{aligned}\n\\phi_{10} &= b_{10} & \\phi_{11} &= b_{11} & \\phi_{12} &= b_{12} \\\\\n\\phi_{20} &= -a_{21}\\,b_{10} + b_{20} & \\phi_{21} &= -a_{21}\\,b_{11} + b_{21} & \\phi_{22} &= -a_{21}\\,b_{12} + b_{22}\n\\end{aligned}\\]\nEssa metodologia pode ser generalizada para um vetor com \\(n\\) variáveis endógenas pela Decomposição de Cholesky.",
+    "crumbs": [
+      "Modelos Multivariados (VAR)",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>VAR — Função de Impulso-Resposta (IRF)</span>"
+    ]
+  },
+  {
+    "objectID": "cap15.html#representação-vmainfty",
+    "href": "cap15.html#representação-vmainfty",
+    "title": "15  VAR — Função de Impulso-Resposta (IRF)",
+    "section": "15.4 Representação VMA(\\(\\infty\\))",
+    "text": "15.4 Representação VMA(\\(\\infty\\))\nSe o sistema for estacionário, um VAR(\\(p\\)) pode ser reescrito como um vetor de médias móveis infinito VMA(\\(\\infty\\)). Definindo a média de longo prazo \\(\\bar{X} = (I - \\Phi_1)^{-1}\\Phi_0\\):\n\\[X_t = \\bar{X} + \\sum_{i=0}^{\\infty} \\Phi_1^i\\,e_{t-i} = \\bar{X} + \\sum_{i=0}^{\\infty} \\begin{pmatrix} \\psi_{i,11} & \\psi_{i,12} \\\\ \\psi_{i,21} & \\psi_{i,22} \\end{pmatrix} \\begin{pmatrix} \\sigma_y\\,\\epsilon_{yt-i} \\\\ \\sigma_z\\,\\epsilon_{zt-i} \\end{pmatrix}\\]\n\n\n\n\n\n\nTipDefinição: Função de Impulso-Resposta\n\n\n\nA IRF de um VAR(\\(p\\)) é o gráfico dos coeficientes \\(\\psi_{i,jk}\\) ao longo do tempo \\(i\\). Os coeficientes medem o efeito de um choque unitário na variável \\(k\\) sobre a variável \\(j\\), \\(i\\) períodos à frente.\nComo se trata de estimativas, apresenta-se também o intervalo de confiança, calculado analiticamente ou por simulações de Monte Carlo.",
+    "crumbs": [
+      "Modelos Multivariados (VAR)",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>VAR — Função de Impulso-Resposta (IRF)</span>"
+    ]
+  },
+  {
+    "objectID": "cap15.html#decomposição-de-variância",
+    "href": "cap15.html#decomposição-de-variância",
+    "title": "15  VAR — Função de Impulso-Resposta (IRF)",
+    "section": "15.5 Decomposição de Variância",
+    "text": "15.5 Decomposição de Variância\nA partir da variância dos resíduos, é possível auferir o peso relativo de cada variável nos erros de previsão (Forecast Error Variance Decomposition — FEVD). Essa decomposição indica qual fração da variância do erro de previsão de uma variável é explicada por choques nas demais variáveis do sistema.\n\n\n\n\nSims, Christopher A. 1980. “Macroeconomics and Reality.” Econometrica 48 (1): 1–48.",
+    "crumbs": [
+      "Modelos Multivariados (VAR)",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>VAR — Função de Impulso-Resposta (IRF)</span>"
+    ]
+  },
+  {
+    "objectID": "cap16.html",
+    "href": "cap16.html",
+    "title": "16  Causalidade de Granger e VAR Estrutural (SVAR)",
+    "section": "",
+    "text": "16.1 Causalidade de Granger\nPergunta fundamental: como saber se uma variável é capaz de prever outra?\nO procedimento é um teste F para os coeficientes de interesse (assumindo que eles multiplicam variáveis estacionárias):\n\\[z_t = \\phi_{20} + \\sum_{i=1}^{p} \\phi_{i,21}\\,y_{t-i} + \\sum_{i=1}^{p} \\phi_{i,22}\\,z_{t-i} + e_{2t}\\]\n\\[\\begin{cases} H_0: \\phi_{1,21} = \\phi_{2,21} = \\cdots = \\phi_{p,21} = 0 \\\\ H_1: \\phi_{i,21} \\neq 0 \\text{ para algum } i \\end{cases}\\]\nEstatística de teste:\n\\[S_1 = \\frac{(e_r^2 - e_u^2)/p}{e_u^2/(T - 2p - 1)} \\sim F(p,\\, T - 2p - 1)\\]\nem que \\(e_r^2\\) é a soma de resíduos ao quadrado do modelo restrito e \\(e_u^2\\) do irrestrito.",
+    "crumbs": [
+      "Modelos Multivariados (VAR)",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Causalidade de Granger e VAR Estrutural (SVAR)</span>"
+    ]
+  },
+  {
+    "objectID": "cap16.html#causalidade-de-granger",
+    "href": "cap16.html#causalidade-de-granger",
+    "title": "16  Causalidade de Granger e VAR Estrutural (SVAR)",
+    "section": "",
+    "text": "TipDefinição: Causalidade de Granger\n\n\n\nA causalidade de Granger indica se movimentos num escalar \\(y\\) antecedem os movimentos do escalar \\(z\\).\nAtenção: não confundir com efeito causal de uma política ou intervenção — trata-se de precedência temporal, não causalidade estrutural.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNoteNota\n\n\n\nPara \\(n &gt; 2\\) variáveis, o teste é mais complexo e a interpretação requer mais cuidados.",
+    "crumbs": [
+      "Modelos Multivariados (VAR)",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Causalidade de Granger e VAR Estrutural (SVAR)</span>"
+    ]
+  },
+  {
+    "objectID": "cap16.html#var-estrutural-svar",
+    "href": "cap16.html#var-estrutural-svar",
+    "title": "16  Causalidade de Granger e VAR Estrutural (SVAR)",
+    "section": "16.2 VAR Estrutural (SVAR)",
+    "text": "16.2 VAR Estrutural (SVAR)\nA Decomposição de Cholesky permite recuperar os parâmetros estruturais do VAR por meio da diagonalização da matriz de coeficientes. Entretanto, nem sempre há restrições suficientes para montar essa matriz diagonal — por exemplo, nem sempre podemos assumir efeito contemporâneo nulo entre variáveis econômicas.\nO SVAR é um modelo mais genérico que permite testar diferentes restrições. Partindo de um VAR(1):\n\\[AX_t = B_0 + B_1\\,X_{t-1} + B\\,\\epsilon_t\\]\nAo estimar a forma reduzida, obtêm-se os resíduos \\(\\hat{e}_t\\) tal que \\(B\\hat{\\epsilon}_t = A\\hat{e}_t\\).",
+    "crumbs": [
+      "Modelos Multivariados (VAR)",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Causalidade de Granger e VAR Estrutural (SVAR)</span>"
+    ]
+  },
+  {
+    "objectID": "cap16.html#identificação-do-svar",
+    "href": "cap16.html#identificação-do-svar",
+    "title": "16  Causalidade de Granger e VAR Estrutural (SVAR)",
+    "section": "16.3 Identificação do SVAR",
+    "text": "16.3 Identificação do SVAR\nO desafio é restringir o sistema para recuperar \\(\\epsilon_t\\) sob a hipótese de que cada resíduo da forma estrutural é independente. A matriz de covariância dos erros da forma reduzida é:\n\\[\\Sigma = \\begin{pmatrix} \\sigma_{11} & \\sigma_{12} & \\cdots & \\sigma_{1n} \\\\ \\vdots & \\vdots & \\ddots & \\vdots \\\\ \\sigma_{n1} & \\sigma_{n2} & \\cdots & \\sigma_{nn} \\end{pmatrix}\\]\nem que \\(\\hat{\\sigma}_{ij} = \\frac{1}{T}\\sum_{t=1}^{T} \\hat{e}_{it}\\,\\hat{e}_{jt}\\).\nPara recuperar os parâmetros estruturais, usamos o resultado:\n\\[BB' = \\text{Var}(Ae_t) = A\\,\\text{Var}(e_t)\\,A'\\]\n\n\n\n\n\n\nImportantRegra de identificação\n\n\n\nEsta expressão resulta num sistema que requer \\(\\dfrac{n(n-1)}{2}\\) restrições para ser resolvido. A Decomposição de Cholesky para uma matriz \\(2 \\times 2\\) é um caso particular dessa regra.",
+    "crumbs": [
+      "Modelos Multivariados (VAR)",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Causalidade de Granger e VAR Estrutural (SVAR)</span>"
+    ]
+  },
+  {
+    "objectID": "cap16.html#estimação-do-svar-por-máxima-verossimilhança",
+    "href": "cap16.html#estimação-do-svar-por-máxima-verossimilhança",
+    "title": "16  Causalidade de Granger e VAR Estrutural (SVAR)",
+    "section": "16.4 Estimação do SVAR por Máxima Verossimilhança",
+    "text": "16.4 Estimação do SVAR por Máxima Verossimilhança\nApós impor as restrições, o modelo estrutural pode ser estimado por MV. A função de log-verossimilhança é:\n\\[\\ln L(A, B) = -\\frac{n(T-p)}{2}\\ln(2\\pi) - \\frac{T-p}{2}\\ln|A^{-1}BB'A^{-1'}| - \\frac{1}{2}\\sum_{t=p+1}^{T}(X_t - AY_t)'(A^{-1}BB'A^{-1'})^{-1}(X_t - AY_t)\\]\nA maximização (demonstrada em Lütkepohl (2005)) fornece a matriz de variância e covariância dos resíduos do VAR reduzido:\n\\[\\hat{\\Sigma} = \\frac{(X - \\hat{A}Z)(X - \\hat{A}Z)'}{T}\\]\n\n\n\n\nLütkepohl, Helmut. 2005. New Introduction to Multiple Time Series Analysis. Springer.",
+    "crumbs": [
+      "Modelos Multivariados (VAR)",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Causalidade de Granger e VAR Estrutural (SVAR)</span>"
+    ]
+  },
+  {
+    "objectID": "cap17.html",
+    "href": "cap17.html",
+    "title": "17  Cointegração e Vetor de Correção de Erros (VECM) — I",
+    "section": "",
+    "text": "17.1 Introdução\nOs modelos ARIMA são criticados por seu caráter puramente estatístico, com pouca intuição econômica. Ao introduzir modelos multivariados para séries não estacionárias, incorporamos essa fundamentação econômica.\nEm especial, se a dinâmica de duas séries tem um comportamento comum, é possível avaliar as trajetórias de curto e longo prazo. O conceito central é a cointegração (Engle and Granger (1987)).",
+    "crumbs": [
+      "Modelos Multivariados (VAR)",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Cointegração e Vetor de Correção de Erros (VECM) — I</span>"
+    ]
+  },
+  {
+    "objectID": "cap17.html#cointegração",
+    "href": "cap17.html#cointegração",
+    "title": "17  Cointegração e Vetor de Correção de Erros (VECM) — I",
+    "section": "17.2 Cointegração",
+    "text": "17.2 Cointegração\n\n\n\n\n\n\nTipDefinição: Cointegração\n\n\n\nOs elementos do vetor \\(X_t\\) (\\(n \\times 1\\)) são ditos cointegrados de ordem \\((d, b)\\), denotados \\(X_t \\sim CI(d, b)\\), se:\n\nTodos os elementos de \\(X_t\\) são \\(I(d)\\).\nExiste um vetor \\(\\beta\\) tal que \\(u_t = X_t'\\beta \\sim I(d - b)\\), com \\(b &gt; 0\\).\n\n\n\nO segundo ponto indica se o sistema está ou não em equilíbrio de longo prazo. O vetor \\(\\beta\\) é chamado de vetor de cointegração.\nPara o caso bivariado:\n\\[u_t = \\begin{pmatrix} x_{1t} & x_{2t} \\end{pmatrix} \\begin{pmatrix} \\tilde{\\beta}_1 \\\\ \\tilde{\\beta}_2 \\end{pmatrix} = \\tilde{\\beta}_1\\,x_{1t} + \\tilde{\\beta}_2\\,x_{2t}\\]\nDois cenários:\n\n\\(u_t = 0\\) \\(\\Rightarrow\\) variáveis em equilíbrio de longo prazo.\n\\(u_t \\neq 0\\) \\(\\Rightarrow\\) desvios de curto prazo do equilíbrio.\n\nPara obter um vetor único, normalizamos por \\(1/\\tilde{\\beta}_1\\):\n\\[u_t = x_{1t} + \\beta_2\\,x_{2t}\\]\n\n17.2.1 Variáveis com ordens de integração diferentes\nSe \\(y_t, x_t \\sim I(2)\\) e \\(z_t \\sim I(1)\\), é possível construir combinações lineares que resultem em processos estacionários:\n\\[\\begin{aligned}\n\\frac{1}{\\pi_1}\\,y_t + \\frac{\\beta_0}{\\pi_1}\\,x_t &= w_t \\sim I(1) \\\\\n\\pi_1\\,w_t + \\pi_2\\,z_t &= u_t \\sim I(0)\n\\end{aligned}\\]",
+    "crumbs": [
+      "Modelos Multivariados (VAR)",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Cointegração e Vetor de Correção de Erros (VECM) — I</span>"
+    ]
+  },
+  {
+    "objectID": "cap17.html#teste-de-engle-granger",
+    "href": "cap17.html#teste-de-engle-granger",
+    "title": "17  Cointegração e Vetor de Correção de Erros (VECM) — I",
+    "section": "17.3 Teste de Engle-Granger",
+    "text": "17.3 Teste de Engle-Granger\nEngle and Granger (1987) propõem uma metodologia de três passos para verificar cointegração. Supondo um sistema bivariado com \\(y_t\\) e \\(x_t \\sim CI(1,1)\\):\n\nExecutar o teste de raiz unitária nas variáveis de interesse.\nEstimar a relação de longo prazo e armazenar os resíduos \\(\\tilde{u}_t\\).\nFazer um novo teste de raiz unitária nos resíduos estimados: \\[\\Delta \\hat{u}_t = \\alpha\\,\\hat{u}_{t-1} + \\sum_{i=1}^{p-1} \\lambda_{i+1}\\,\\Delta\\hat{u}_{t-i} + v_t\\]\n\n\n\n\n\n\n\nImportantCritério de cointegração\n\n\n\nSe as variáveis forem cointegradas, os resíduos serão estacionários. Se \\(H_0: \\alpha = 0\\) é rejeitada (não há raiz unitária), os resíduos são estacionários e as variáveis cointegram.",
+    "crumbs": [
+      "Modelos Multivariados (VAR)",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Cointegração e Vetor de Correção de Erros (VECM) — I</span>"
+    ]
+  },
+  {
+    "objectID": "cap17.html#teste-para-multicointegração",
+    "href": "cap17.html#teste-para-multicointegração",
+    "title": "17  Cointegração e Vetor de Correção de Erros (VECM) — I",
+    "section": "17.4 Teste para Multicointegração",
+    "text": "17.4 Teste para Multicointegração\nPara verificar se combinações lineares entre variáveis \\(I(2)\\) e \\(I(1)\\) resultam em processo estacionário, supondo \\(x_{1t}, x_{2t}, x_{3t} \\sim I(2)\\) e \\(y_t \\sim I(1)\\):\n\\[x_{it} = \\mu + \\delta\\,t + b_2\\,x_{2t} + b_3\\,x_{3t} + \\gamma_2\\,\\Delta x_{2t} + \\gamma_3\\,\\Delta x_{3t} + y'\\omega + u_t\\]\nTeste de raiz unitária nos resíduos:\n\\[\\Delta \\hat{z}_t = \\alpha\\,\\hat{z}_{t-1} + \\sum_{i=1}^{p-1} \\lambda_{i+1}\\,\\Delta\\hat{z}_{t-i} + u_t\\]\nRejeitar \\(H_0: \\alpha = 0\\) indica que não há raiz unitária — as variáveis cointegram.\n\n\n\n\nEngle, Robert F., and Clive W. J. Granger. 1987. “Co-Integration and Error Correction: Representation, Estimation, and Testing.” Econometrica 55 (2): 251–76.",
+    "crumbs": [
+      "Modelos Multivariados (VAR)",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Cointegração e Vetor de Correção de Erros (VECM) — I</span>"
+    ]
+  },
+  {
+    "objectID": "cap18.html",
+    "href": "cap18.html",
+    "title": "18  VECM — Modelo e Estimação",
+    "section": "",
+    "text": "18.1 Introdução\nQuando há cointegração, o VAR original pode ser escrito na forma de correção de erros (VECM). A intuição é que o vetor \\(u_t = X_t\\beta\\) (estacionário, dado cointegração) deve ser incluído no VAR para capturar o ajustamento de curto prazo ao equilíbrio de longo prazo.",
+    "crumbs": [
+      "Modelos Multivariados (VAR)",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>VECM — Modelo e Estimação</span>"
+    ]
+  },
+  {
+    "objectID": "cap18.html#modelo-vecm-bivariado",
+    "href": "cap18.html#modelo-vecm-bivariado",
+    "title": "18  VECM — Modelo e Estimação",
+    "section": "18.2 Modelo VECM Bivariado",
+    "text": "18.2 Modelo VECM Bivariado\nPara \\(X_t = [y_t,\\ z_t]'\\) e relação de cointegração \\(u_t = y_t - \\beta\\,z_t\\):\n\\[\\begin{aligned}\n\\Delta y_t &= \\alpha_1\\,\\hat{u}_{t-1} + \\sum_{j=1}^{p-1} \\lambda_{11,j+1}\\,\\Delta y_{t-j} + \\sum_{j=1}^{p-1} \\lambda_{12,j+1}\\,\\Delta z_{t-j} + e_{yt} \\\\\n\\Delta z_t &= \\alpha_2\\,\\hat{u}_{t-1} + \\sum_{j=1}^{p-1} \\lambda_{21,j+1}\\,\\Delta y_{t-j} + \\sum_{j=1}^{p-1} \\lambda_{22,j+1}\\,\\Delta z_{t-j} + e_{zt}\n\\end{aligned}\\]\n\n\n\n\n\n\nImportantNota\n\n\n\nNão incluir o vetor \\(\\hat{u}_t\\) é equivalente a omitir uma variável explicativa, podendo resultar em estimativas viesadas.",
+    "crumbs": [
+      "Modelos Multivariados (VAR)",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>VECM — Modelo e Estimação</span>"
+    ]
+  },
+  {
+    "objectID": "cap18.html#derivação-algébrica",
+    "href": "cap18.html#derivação-algébrica",
+    "title": "18  VECM — Modelo e Estimação",
+    "section": "18.3 Derivação Algébrica",
+    "text": "18.3 Derivação Algébrica\n\n18.3.1 Preliminares de Álgebra Linear\nPara verificar estacionariedade do VAR por meio dos autovalores da matriz de coeficientes, lembramos que:\n\\[|\\Phi(I)| = 0 \\;\\Rightarrow\\; \\text{Posto}(\\Phi) &lt; n \\;\\Rightarrow\\; \\text{processo tem raiz unitária}\\]\n\n\n18.3.2 Derivação a partir de um VAR(2)\nPartindo de \\(X_t = \\Phi_1\\,X_{t-1} + \\Phi_2\\,X_{t-2} + e_t\\) e usando o operador de defasagem:\n\\[\\Phi(L)X_t = e_t, \\quad \\Phi(1) = [I - (\\Phi_1 + \\Phi_2 + \\cdots + \\Phi_p)] := -\\Phi\\]\nSubtraindo e adicionando \\(\\Phi_2\\,X_{t-1}\\), e depois subtraindo \\(X_{t-1}\\):\n\\[\\Delta X_t = \\Phi\\,X_{t-1} - \\Phi_2\\,\\Delta X_{t-1} + e_t\\]\nCaso haja cointegração, a primeira parte da equação (\\(\\Phi\\,X_{t-1}\\)) é o componente de longo prazo.\n\n\n\n\n\n\nTipTeorema de Granger\n\n\n\nSe \\(|\\Phi| = 0\\) (posto \\(&lt; n\\)), podemos decompor \\(\\Phi = \\alpha\\,\\beta'\\), em que \\(\\beta\\) é o vetor de cointegração e \\(\\alpha\\) são os coeficientes de ajuste (velocidades de correção de erro).",
+    "crumbs": [
+      "Modelos Multivariados (VAR)",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>VECM — Modelo e Estimação</span>"
+    ]
+  },
+  {
+    "objectID": "cap18.html#estimação-em-duas-etapas",
+    "href": "cap18.html#estimação-em-duas-etapas",
+    "title": "18  VECM — Modelo e Estimação",
+    "section": "18.4 Estimação em Duas Etapas",
+    "text": "18.4 Estimação em Duas Etapas\nPara o caso mais simples (VAR(0)):\n\\[\\begin{aligned}\ny_t &= \\pi\\,x_t + e_t \\\\\n\\Delta y_t &= \\pi\\,\\Delta x_t - (y_{t-1} - \\pi\\,x_{t-1}) + e_t = \\pi\\,\\Delta x_t - \\begin{pmatrix} y_{t-1} \\\\ x_{t-1} \\end{pmatrix}' \\begin{pmatrix} 1 \\\\ -\\pi \\end{pmatrix} + e_t\n\\end{aligned}\\]\nEstimação:\n\nEstimar os resíduos \\(\\hat{u}_t = y_t - \\hat{\\beta}_1\\,x_t\\).\nIncluir os resíduos na regressão em diferença: \\(\\Delta y_t = \\pi\\,\\Delta x_t + \\alpha\\,\\hat{u}_{t-1} + e_t\\).\n\nem que \\(\\hat{u}_{t-1} = X_{t-1}\\,\\beta'\\).",
+    "crumbs": [
+      "Modelos Multivariados (VAR)",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>VECM — Modelo e Estimação</span>"
+    ]
+  },
+  {
+    "objectID": "cap18.html#teste-de-cointegração-de-johansen",
+    "href": "cap18.html#teste-de-cointegração-de-johansen",
+    "title": "18  VECM — Modelo e Estimação",
+    "section": "18.5 Teste de Cointegração de Johansen",
+    "text": "18.5 Teste de Cointegração de Johansen\nO teste de Johansen baseia-se nos autovalores da matriz \\(\\Phi\\) para determinar o número de vetores de cointegração (posto de \\(\\Phi\\)).\nO posto \\(r\\) da matriz pode ser:\n\\[\\begin{cases} 0 &lt; r &lt; n: & \\text{há } r \\text{ vetores de cointegração} \\\\ r = 0: & \\text{não há cointegração; variáveis são não estacionárias} \\\\ r = n: & \\text{todas as variáveis endógenas são estacionárias} \\end{cases}\\]\nO número de raízes unitárias é igual ao número de autovalores de \\(\\Phi\\) iguais a zero. A estatística do traço é:\n\\[\\lambda_{\\text{traço}}(r) = -T \\sum_{i=r+1}^{n} \\ln(1 - \\hat{\\lambda}_i)\\]\nem que \\(\\hat{\\lambda}_i\\) são os autovalores estimados em ordem decrescente. Autovalores próximos de zero indicam ausência de cointegração.",
+    "crumbs": [
+      "Modelos Multivariados (VAR)",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>VECM — Modelo e Estimação</span>"
+    ]
+  },
+  {
+    "objectID": "cap19.html",
+    "href": "cap19.html",
+    "title": "19  Modelos de Heterocedasticidade Condicional — ARCH e GARCH",
+    "section": "",
+    "text": "19.1 Motivação\nNos modelos ARIMA, uma das premissas fundamentais é que \\(\\epsilon_t\\) é ruído branco — em particular, com variância constante (homocedasticidade). Testamos empiricamente essa propriedade com o Teste ARCH-LM. Porém, para alguns problemas econômico-financeiros, como na modelagem de retornos de ativos, a variância condicional varia ao longo do tempo.\nA heterocedasticidade condicional é uma característica bastante frequente em séries financeiras. Os modelos ARCH e GARCH foram desenvolvidos para estimar a variância condicional, sem assumir que ela seja constante ao longo do tempo.",
+    "crumbs": [
+      "Heterocedasticidade Condicional",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Modelos de Heterocedasticidade Condicional — ARCH e GARCH</span>"
+    ]
+  },
+  {
+    "objectID": "cap19.html#modelo-archq",
+    "href": "cap19.html#modelo-archq",
+    "title": "19  Modelos de Heterocedasticidade Condicional — ARCH e GARCH",
+    "section": "19.2 Modelo ARCH(q)",
+    "text": "19.2 Modelo ARCH(q)\nEngle (1982) propôs o modelo mais simples para a variância condicional:\n\\[\\sigma_t^2 = \\omega + \\sum_{i=1}^{q} \\alpha_i\\,\\epsilon_{t-i}^2\\]\nA variância condicional no período \\(t\\) depende dos quadrados dos erros passados. Para que o ARCH(\\(q\\)) seja estacionário e a variância estimada seja bem definida:\n\n\\(\\omega &gt; 0\\)\n\\(\\alpha_i \\geq 0\\) para todo \\(i\\)\n\\(\\sum_{i=1}^{q} \\alpha_i &lt; 1\\) (Condição de Estabilidade)",
+    "crumbs": [
+      "Heterocedasticidade Condicional",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Modelos de Heterocedasticidade Condicional — ARCH e GARCH</span>"
+    ]
+  },
+  {
+    "objectID": "cap19.html#modelo-garchp-q",
+    "href": "cap19.html#modelo-garchp-q",
+    "title": "19  Modelos de Heterocedasticidade Condicional — ARCH e GARCH",
+    "section": "19.3 Modelo GARCH(p, q)",
+    "text": "19.3 Modelo GARCH(p, q)\nBollerslev (1986) generalizou o modelo ARCH adicionando defasagens da própria variância condicional:\n\\[\\sigma_t^2 = \\omega + \\sum_{i=1}^{q} \\alpha_i\\,\\epsilon_{t-i}^2 + \\sum_{j=1}^{p} \\beta_j\\,\\sigma_{t-j}^2\\]\nA condição suficiente para a estacionariedade exige que as raízes do polinômio da variância estejam fora do círculo unitário, e:\n\n\\(\\omega &gt; 0\\)\n\\(\\alpha_i, \\beta_j \\geq 0\\) para todo \\(i\\) e \\(j\\)\n\\(\\sum_{i=1}^{q} \\alpha_i + \\sum_{j=1}^{p} \\beta_j &lt; 1\\) (Condição de Estabilidade)\n\n\n\n\n\n\n\nNoteInterpretação dos parâmetros GARCH(1,1)\n\n\n\nO modelo GARCH(1,1) — com \\(p = q = 1\\) — é o mais utilizado na prática:\n\\[\\sigma_t^2 = \\omega + \\alpha_1\\,\\epsilon_{t-1}^2 + \\beta_1\\,\\sigma_{t-1}^2\\]\n\n\\(\\alpha_1\\): sensibilidade da variância a choques recentes (news impact).\n\\(\\beta_1\\): persistência da volatilidade (volatility clustering).\n\\(\\alpha_1 + \\beta_1\\) próximo de 1: alta persistência — choques de volatilidade demoram a dissipar-se.\n\n\n\n\n\n\n\nBollerslev, Tim. 1986. “Generalized Autoregressive Conditional Heteroskedasticity.” Journal of Econometrics 31 (3): 307–27.\n\n\nEngle, Robert F. 1982. “Autoregressive Conditional Heteroscedasticity with Estimates of the Variance of United Kingdom Inflation.” Econometrica 50 (4): 987–1007.",
+    "crumbs": [
+      "Heterocedasticidade Condicional",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Modelos de Heterocedasticidade Condicional — ARCH e GARCH</span>"
+    ]
+  },
+  {
+    "objectID": "cap20.html",
+    "href": "cap20.html",
+    "title": "20  ARCH e GARCH — Identificação",
+    "section": "",
+    "text": "20.1 Motivação\nA intuição dos testes de identificação dos modelos ARCH(\\(q\\)) e GARCH(\\(p\\), \\(q\\)) é muito semelhante à dos modelos ARMA(\\(p\\), \\(q\\)) — usamos a FAC e FACP, mas aplicadas aos resíduos ao quadrado \\(\\hat{\\epsilon}_t^2\\).",
+    "crumbs": [
+      "Heterocedasticidade Condicional",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>ARCH e GARCH — Identificação</span>"
+    ]
+  },
+  {
+    "objectID": "cap20.html#função-de-autocorrelação-fac-dos-resíduos-ao-quadrado",
+    "href": "cap20.html#função-de-autocorrelação-fac-dos-resíduos-ao-quadrado",
+    "title": "20  ARCH e GARCH — Identificação",
+    "section": "20.2 Função de Autocorrelação (FAC) dos Resíduos ao Quadrado",
+    "text": "20.2 Função de Autocorrelação (FAC) dos Resíduos ao Quadrado\nDefine-se a variância média amostral dos resíduos:\n\\[\\bar{\\sigma}^2 = \\frac{1}{T}\\sum_{t=1}^{T}\\hat{\\epsilon}_t^2\\]\nA FAC dos resíduos ao quadrado é:\n\\[\\hat{\\rho}_j = \\frac{\\frac{1}{T}\\sum_{t=j+1}^{T}(\\hat{\\epsilon}_t^2 - \\bar{\\sigma}^2)(\\hat{\\epsilon}_{t-j}^2 - \\bar{\\sigma}^2)}{\\frac{1}{T}\\sum_{t=1}^{T}(\\hat{\\epsilon}_t^2 - \\bar{\\sigma}^2)^2}\\]\nDiz-se que algum modelo ARCH está presente se os valores de \\(\\hat{\\rho}_j\\) forem estatisticamente diferentes de zero.",
+    "crumbs": [
+      "Heterocedasticidade Condicional",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>ARCH e GARCH — Identificação</span>"
+    ]
+  },
+  {
+    "objectID": "cap20.html#função-de-autocorrelação-parcial-facp-dos-resíduos-ao-quadrado",
+    "href": "cap20.html#função-de-autocorrelação-parcial-facp-dos-resíduos-ao-quadrado",
+    "title": "20  ARCH e GARCH — Identificação",
+    "section": "20.3 Função de Autocorrelação Parcial (FACP) dos Resíduos ao Quadrado",
+    "text": "20.3 Função de Autocorrelação Parcial (FACP) dos Resíduos ao Quadrado\nA FACP é obtida representando os coeficientes \\(\\phi_{s,s}\\) da regressão:\n\\[\\hat{\\epsilon}_t^2 = \\phi_s + \\phi_{s,1}\\,\\hat{\\epsilon}_{t-1}^2 + \\phi_{s,2}\\,\\hat{\\epsilon}_{t-2}^2 + \\cdots + \\phi_{s,s}\\,\\hat{\\epsilon}_{t-s}^2 + u_t\\]\n\n\n\n\n\n\nImportantDiferenças em relação aos modelos ARMA\n\n\n\n\n\n\n\n\n\n\n\nFerramenta\nARMA\nARCH/GARCH\n\n\n\n\nFAC\nIdentifica ordem \\(q\\) do MA\nIdentifica ordem máxima \\(q\\) do ARCH (\\(\\epsilon_{t-i}^2\\))\n\n\nFACP\nIdentifica ordem \\(p\\) do AR\nIdentifica ordem máxima \\(p\\) do GARCH (\\(\\sigma_{t-j}^2\\))",
+    "crumbs": [
+      "Heterocedasticidade Condicional",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>ARCH e GARCH — Identificação</span>"
+    ]
+  },
+  {
+    "objectID": "cap20.html#teste-de-ljung-box-para-heterocedasticidade-condicional",
+    "href": "cap20.html#teste-de-ljung-box-para-heterocedasticidade-condicional",
+    "title": "20  ARCH e GARCH — Identificação",
+    "section": "20.4 Teste de Ljung-Box para Heterocedasticidade Condicional",
+    "text": "20.4 Teste de Ljung-Box para Heterocedasticidade Condicional\nA estatística \\(Q\\) de Ljung-Box pode ser usada para testar a presença de heterocedasticidade condicional nos resíduos ao quadrado:\n\\[\\begin{cases} H_0: \\sum_{j=1}^{n} \\hat{\\rho}_j = 0 \\\\ H_A: \\hat{\\rho}_j \\neq 0 \\text{ para algum } j \\end{cases}\\]\n\\[Q = T(T+2) \\sum_{j=1}^{n} \\frac{\\hat{\\rho}_j^2}{T - j} \\xrightarrow{d} \\chi^2_n\\]",
+    "crumbs": [
+      "Heterocedasticidade Condicional",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>ARCH e GARCH — Identificação</span>"
+    ]
+  },
+  {
+    "objectID": "cap20.html#teste-lm-arch-lm",
+    "href": "cap20.html#teste-lm-arch-lm",
+    "title": "20  ARCH e GARCH — Identificação",
+    "section": "20.5 Teste LM (ARCH-LM)",
+    "text": "20.5 Teste LM (ARCH-LM)\nBaseado em Engle (1982) e Lee (1991):\n\\[\\begin{cases} H_0: \\alpha_1 = \\alpha_2 = \\cdots = \\alpha_q = 0 \\\\ H_A: \\alpha_i \\neq 0 \\text{ para algum } i \\end{cases}\\]\nRegride-se \\(\\hat{\\epsilon}_t^2\\) nos seus próprios valores defasados:\n\\[\\hat{\\epsilon}_t^2 = \\alpha_0 + \\alpha_1\\,\\hat{\\epsilon}_{t-1}^2 + \\alpha_2\\,\\hat{\\epsilon}_{t-2}^2 + \\cdots + \\alpha_q\\,\\hat{\\epsilon}_{t-q}^2 + u_t\\]\nEstatística de teste: \\(TR^2 \\xrightarrow{d} \\chi^2_q\\).\nRejeitar \\(H_0\\) indica que a variância condicional não é constante — confirma a necessidade do modelo ARCH/GARCH.",
+    "crumbs": [
+      "Heterocedasticidade Condicional",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>ARCH e GARCH — Identificação</span>"
+    ]
+  },
+  {
+    "objectID": "cap20.html#critérios-de-informação-e-seleção-do-modelo",
+    "href": "cap20.html#critérios-de-informação-e-seleção-do-modelo",
+    "title": "20  ARCH e GARCH — Identificação",
+    "section": "20.6 Critérios de Informação e Seleção do Modelo",
+    "text": "20.6 Critérios de Informação e Seleção do Modelo\nPara os modelos GARCH, continuam válidas as análises dos Critérios de Informação de Akaike (AIC), Schwarz (BIC) e Hannan-Quinn (HQ). Pela facilidade de aplicação e interpretação, esse método é bastante utilizado para definir a melhor especificação.\n\n\n\n\n\n\nNoteTestes de simetria\n\n\n\nUma peculiaridade desta literatura são os testes de simetria do GARCH (Hegerud, 1997), que verificam se os choques positivos e negativos têm efeitos assimétricos sobre a volatilidade. Quando há assimetria (leverage effect), modelos alternativos como GJR-GARCH e EGARCH podem ser mais apropriados.",
+    "crumbs": [
+      "Heterocedasticidade Condicional",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>ARCH e GARCH — Identificação</span>"
+    ]
+  },
+  {
+    "objectID": "references.html",
+    "href": "references.html",
+    "title": "Referências",
+    "section": "",
+    "text": "Bollerslev, Tim. 1986. “Generalized Autoregressive Conditional\nHeteroskedasticity.” Journal of Econometrics 31 (3):\n307–27.\n\n\nBox, George E. P., Gwilym M. Jenkins, and Gregory C. Reinsel. 1994.\nTime Series Analysis: Forecasting and Control. 3rd ed. Prentice\nHall.\n\n\nBueno, Rodrigo de Losso da Silveira. 2008. Econometria de Séries de\nTempo. 1st ed. Cengage Learning.\n\n\nDickey, David A., and Wayne A. Fuller. 1979. “Distribution of the\nEstimators for Autoregressive Time Series with a Unit Root.”\nJournal of the American Statistical Association 74 (366):\n427–31.\n\n\nEngle, Robert F. 1982. “Autoregressive Conditional\nHeteroscedasticity with Estimates of the Variance of United\nKingdom Inflation.” Econometrica 50 (4):\n987–1007.\n\n\nEngle, Robert F., and Clive W. J. Granger. 1987. “Co-Integration\nand Error Correction: Representation, Estimation, and Testing.”\nEconometrica 55 (2): 251–76.\n\n\nKwiatkowski, Denis, Peter C. B. Phillips, Peter Schmidt, and Yongcheol\nShin. 1992. “Testing the Null Hypothesis of Stationarity Against\nthe Alternative of a Unit Root.” Journal of Econometrics\n54: 159–78.\n\n\nLütkepohl, Helmut. 2005. New Introduction to Multiple Time Series\nAnalysis. Springer.\n\n\nPhillips, Peter C. B., and Pierre Perron. 1988. “Testing for a\nUnit Root in Time Series Regression.” Biometrika 75 (2):\n335–46.\n\n\nSims, Christopher A. 1980. “Macroeconomics and Reality.”\nEconometrica 48 (1): 1–48.",
+    "crumbs": [
+      "Referências"
+    ]
+  }
+]
